@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
 </head>
 <body>
     <form action="../backend/login.php" method="post">
@@ -16,7 +16,7 @@
         <?php } ?>
 
 
-        <label for="username">Username</label>
+        <label id="username">Username</label>
         <input type="text" name="username" placeholder="User Name"><br>
 
         <label>Password</label>

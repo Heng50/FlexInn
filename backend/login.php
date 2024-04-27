@@ -14,7 +14,7 @@
         $pass = validate($_POST['password']);
 
         if (empty(($username) && ($pass))){
-            header("Location:../frontend/login.php?error=Please fill in all before proceed");
+            header("Location:.../frontend/index.php?error=Please fill in all before proceed");
             exit();
         }else{
             $sql = "SELECT * FROM users WHERE username='$username' AND password='$pass'";
@@ -28,16 +28,16 @@
                     header("Location: ../frontend/home.php");  
                     exit();   
                 }else{
-                    header("Location: ../frontend/login.php?error=Incorect User name or password");
+                    header("Location: .../frontend/index.php?error=Incorect User name or password");
                     exit();
                 }
             } else {
-                header("Location: ../frontend/login.php?error=Incorect User name or password");
+                header("Location: .../frontend/index.php?error=Incorect User name or password");
                 exit();
             }
         }
     }else{
-        header("Location: ../frontend/login.php");
+        header("Location: .../frontend/index.php");
         exit();
     }
     

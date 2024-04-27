@@ -6,6 +6,6 @@ session_unset();
 
 session_destroy();
 
-header("Location: ../frontend/login.php");
+header("Location: ../frontend/index.php");
 
 ?>
