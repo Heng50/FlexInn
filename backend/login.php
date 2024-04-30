@@ -4,36 +4,38 @@
     
     if(isset($_POST['username']) && isset($_POST['password'])){
         function validate($data){
-            $data=trim($data);
-            $data=stripslashes($data);
-            $data=htmlspecialchars($data);
+            $data=trim($data);  //ignore the space between front and end
+            $data=stripslashes($data); // ignore '/'
+            $data=htmlspecialchars($data);  //
             return $data;
         }
 
         $username = validate($_POST['username']);
         $pass = validate($_POST['password']);
 
-        if (empty(($username) && ($pass))){
+        if (empty($username) || empty($pass)){
             header("Location:.../frontend/index.php?error=Please fill in all before proceed");
             exit();
         }else{
-            $sql = "SELECT * FROM users WHERE username='$username' AND password='$pass'";
-            $result = mysqli_query($conn, $sql);
-            if (mysqli_num_rows($result) === 1) {
-                $row = mysqli_fetch_assoc($result);
-                if ($row['username'] === $username && $row['password'] === $pass) {
-                    echo "Logged in!";
+            $sql = "SELECT * FROM users WHERE username=? AND password=?";
+            $stmt = mysqli_stmt_init($conn);
+            if (!mysqli_stmt_prepare($stmt, $sql)){
+                header("Location: ../frontend/index.php?error=SQL error");
+                exit();
+            }else{
+                mysqli_stmt_bind_param($stmt, "ss", $username, $pass);
+                mysqli_stmt_execute($stmt);
+                $result = mysqli_stmt_get_result($stmt);
+                if ($row=mysqli_fetch_assoc($result)) {
+                        echo "Logged in!";
                     $_SESSION['username'] = $row['username'];
                     $_SESSION['id'] = $row['id'];
                     header("Location: ../frontend/home.php");  
                     exit();   
-                }else{
+                }else {
                     header("Location: .../frontend/index.php?error=Incorect User name or password");
                     exit();
                 }
-            } else {
-                header("Location: .../frontend/index.php?error=Incorect User name or password");
-                exit();
             }
         }
     }else{
