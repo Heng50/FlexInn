@@ -30,10 +30,10 @@
                         echo "Logged in!";
                     $_SESSION['username'] = $row['username'];
                     $_SESSION['id'] = $row['id'];
-                    header("Location: ../frontend/home.php");  
+                    header("Location: ../frontend/home_page/home.php");  
                     exit();   
                 }else {
-                    header("Location: .../frontend/index.php?error=Incorect User name or password");
+                    header("Location: ../frontend/index.php?error=Incorect User name or password");
                     exit();
                 }
             }
