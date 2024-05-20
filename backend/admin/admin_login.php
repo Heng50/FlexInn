@@ -16,7 +16,7 @@
             header("Location:../../frontend/admin/index.php?error=Please fill in all before proceed");
             exit();
         }else{
-            $sql = "SELECT * FROM admin WHERE name=? AND password=?";
+            $sql = "SELECT * FROM admin WHERE admin_name=? AND admin_password=?";
             $stmt = mysqli_stmt_init($conn);
             if (!mysqli_stmt_prepare($stmt, $sql)){
                 header("Location: ../../frontend/admin/index.php?error=SQL error");
@@ -26,8 +26,7 @@
                 mysqli_stmt_execute($stmt);
                 $result = mysqli_stmt_get_result($stmt);
                 if ($row=mysqli_fetch_assoc($result)) {
-                        echo "Logged in!";
-                    $_SESSION['admin_name'] = $row['name'];
+                    $_SESSION['admin_name'] = $row['admin_name'];
                     $_SESSION['admin_id'] = $row['admin_id'];
                     header("Location: ../../frontend/admin/admin_page/admin_home.php");  
                     exit();   

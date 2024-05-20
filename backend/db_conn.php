@@ -4,7 +4,7 @@
     $unmae="root";
     $password="";
 
-    $db_name="try_out";
+    $db_name="small_inn_booking_system_db";
 
     $conn= mysqli_connect($sname,$unmae,$password,$db_name);
 

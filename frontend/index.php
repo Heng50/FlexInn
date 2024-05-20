@@ -20,11 +20,11 @@
 
                     <div class="mb-3">
                         <label for="username" class="form-label">Username</label>
-                        <input type="text" name="username" placeholder="User Name" class="form-control">
+                        <input type="text" name="username" id="username" placeholder="User Name" class="form-control">
                     </div>
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" name="password" placeholder="Password" class="form-control">
+                        <input type="password" name="password" id="password" placeholder="Password" class="form-control">
                     </div>
 
                     <div class="d-grid">

@@ -3,7 +3,7 @@
 session_start();
 $current_page = basename($_SERVER['PHP_SELF']); //get the current php name
 
-if (isset($_SESSION['id']) && isset($_SESSION['username'])) {
+if (isset($_SESSION['user_id']) && isset($_SESSION['username'])) {
 
 ?>
 
