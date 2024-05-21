@@ -14,7 +14,7 @@
         $pass = validate($_POST['password']);
 
         if (empty($username) || empty($pass)){
-            header("Location:.../frontend/index.php?error=Please fill in all before proceed");
+            header("Location:../frontend/index.php?error=Please fill in all before proceed");
             exit();
         }else{
             $sql = "SELECT * FROM users WHERE username=? AND password=?";

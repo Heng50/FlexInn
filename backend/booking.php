@@ -1,13 +1,65 @@
-<!-- <?php
-    require('db.conn');
+<?php
+    require('db_conn.php');
     session_start();
     if($_SERVER['REQUEST_METHOD']=='POST'){
-        if(!empty($_SESSION['check_in_date'],$_SESSION['check_out_date'],$_SESSION['categories'],$_SESSION['room_id'],$_SESSION['payment_method'],$_SESSION['payment_input'])){
-            
-            $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,amount paid) VALUES (?,?,?,?,?,?)";
+        if(!empty($_SESSION['check_in_date']) && !empty($_SESSION['check_out_date']) && !empty($_SESSION['categories']) && !empty($_SESSION['room_id']) && !empty($_SESSION['card_number'])){
 
+            function validate($data){
+                $data=trim($data);  //ignore the space between front and end
+                $data=stripslashes($data); // ignore '/'
+                $data=htmlspecialchars($data);  //
+                return $data;
+            }
+
+            $check_in_date = validate($_SESSION['check_in_date']);
+            $check_out_date = validate($_SESSION['check_out_date']);
+            $categories = validate($_SESSION['categories']);
+            $room_id = validate($_SESSION['room_id']);
+            $user_id = validate($_SESSION['user_id']);
+            $card_number = validate($_SESSION['card_number']);
+            
+            $price_query = "SELECT price_per_night FROM rooms WHERE room_id=?";
+            $price_stmt = $conn->prepare($price_query);
+            if($price_stmt === false){
+                die('Prepare failed: ' . htmlspecialchars($conn->error));
+            }
+            $price_stmt->bind_param('i', $room_id);
+            $price_stmt->execute();
+            $price_result = $price_stmt->get_result();
+
+            if($price_result->num_rows > 0){
+                $price_row = $price_result->fetch_assoc();
+                $price = $price_row['price_per_night'];
+
+                $check_in = new DateTime($check_in_date);
+                $check_out = new DateTime($check_out_date);
+                $interval = $check_in->diff($check_out);
+                $days = $interval->days;
+                $amount_paid = $price * $days;
+                
+                $extra_bed = 0;
+                $current_date_time = date('Y-m-d H:i:s');
+
+                $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,amount_paid,payment_date_time,card_number) VALUES (?,?,?,?,?,?,?,?)";
+                $stmt = $conn->prepare($query);
+                if($stmt === false){
+                    die('Prepare failed: ' . htmlspecialchars($conn->error));
+                }
+                $stmt->bind_param('iiississ', $user_id, $room_id, $extra_bed, $check_in_date, $check_out_date, $amount_paid, $current_date_time, $card_number);
+
+                if($stmt->execute()){
+                    echo "Booking successful";
+                    unset($_SESSION['check_in_date']);
+                    unset($_SESSION['check_out_date']);
+                    unset($_SESSION['categories']);
+                    unset($_SESSION['room_id']);
+                    unset($_SESSION['card_number']);
+                }else{
+                    echo "Error" . htmlspecialchars($stmt->error);
+                }
+            }
         }else{
             echo "Please fill all the fields";
         }
     }
-?> -->
+?>

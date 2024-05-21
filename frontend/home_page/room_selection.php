@@ -1,7 +1,6 @@
 <?php 
     require_once('header.php') ;
 
-    $error='';
     if($_SERVER['REQUEST_METHOD']=='POST'){
         if(isset($_POST['selected_room'])){
             function validate($data){
@@ -16,15 +15,11 @@
             header('Location: payment_detail.php');
             exit();
         }else{
-            $error="something wrong";
+            $_SESSION['error']="something went wrong";
         }
     }
 
 ?>
-    <p>Check In: <?php echo $_SESSION['check_in_date']; ?></p>
-    <p>Check Out: <?php echo $_SESSION['check_out_date']; ?></p>
-    <p>Categories: <?php echo $_SESSION['categories']; ?></p>
-    <p>Room ID: <?php echo $_SESSION['room_id']; ?></p>
     <div class="container">
         <form id="search_form" action="../../backend/check_availability.php" method="post">
             <label for="check_in_date">Check-in Date:</label>
@@ -40,9 +35,11 @@
                     <option value="Twin">Twin</option>
                 </select>
             </div>
-            <?php if (!empty($error)) { ?>
-                <p class="text-danger"><?php echo htmlspecialchars($error); ?></p>
-            <?php } ?>
+            <?php if (isset($_SESSION['error'])) { ?>
+                <p class="text-danger"><?php echo htmlspecialchars($_SESSION['error']);
+                ?></p>
+                <?php unset($_SESSION['error']);
+            } ?>
             <button type="submit">Search</button>
         </form>
         
