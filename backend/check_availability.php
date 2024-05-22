@@ -10,7 +10,7 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
 
         $validate_chk_in_date= DateTime::createFromFormat('Y-m-d', $checkInDate);
         $validate_chk_out_date= DateTime::createFromFormat('Y-m-d', $checkOutDate);
-
+        
         if($validate_chk_in_date === false || $validate_chk_out_date === false){
             echo "Invalid date format";
         }elseif($validate_chk_in_date>=$validate_chk_out_date){
