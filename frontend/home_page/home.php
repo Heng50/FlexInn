@@ -1,5 +1,11 @@
 <?php require_once('header.php'); ?>
-
+    <?php 
+        if(isset($_GET['error'])){
+            echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
+        }elseif(isset($_GET['success'])){
+            echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
+        } 
+    ?>
     <img src="../image/lounge.jpg" class="img-fluid" alt="Hotel Lounge" >
     
             <label for="check_in_date">Check-in Date:</label>
@@ -21,5 +27,27 @@
             <button type="submit">Search</button>
         </form>
     <button class="btn btn-primary mt-3" onclick="window.location.href ='room_selection.php'">Booking</button>
+    
+    <div class="card-group d-flex">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">Secure</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">Convinient</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body justidy-align-items-center">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">Idk yet</p>
+            </div>
+        </div>
+    </div>
+
 
 <?php include('footer.php'); ?>

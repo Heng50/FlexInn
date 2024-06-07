@@ -14,8 +14,21 @@
         $confirm_password = validate($_POST['confirm_password']);
 
 
+        // validate password and confirm password
         if($password!==$confirm_password){
             header("Location:../frontend/sign_up.php?error=password do not match");
+        }
+
+        // validate email
+        if(!filter_var($e, FILTER_VALIDATE_EMAIL)){
+            header("Location: ../frontend/home_page/profile.php?error=Invalid email format");
+            exit();
+        }
+
+        // validate password length minimum 8 and maximum length 16 
+        if(strlen($password < 8 )||strlen($password > 16)){
+            header("Location: ../frontend/sign_up.php?error=password must be between 8 and 16 characters");
+            exit();
         }
 
         $sql = "SELECT * FROM users WHERE username=?";

@@ -35,9 +35,11 @@
                 $check_out = new DateTime($check_out_date);
                 $interval = $check_in->diff($check_out);
                 $days = $interval->days;
-                $amount_paid = $price * $days;
-                
+
+                $extra_bed_price = 60;
                 $extra_bed = 0;
+                $amount_paid = ($price * $days) + ($extra_bed_price * $extra_bed);
+                
                 $current_date_time = date('Y-m-d H:i:s');
 
                 $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,amount_paid,payment_date_time,card_number) VALUES (?,?,?,?,?,?,?,?)";
@@ -48,7 +50,7 @@
                 $stmt->bind_param('iiississ', $user_id, $room_id, $extra_bed, $check_in_date, $check_out_date, $amount_paid, $current_date_time, $card_number);
 
                 if($stmt->execute()){
-                    echo "Booking successful";
+                    header('Location: ../frontend/home_page/home.php?success=Booking Success');
                     unset($_SESSION['check_in_date']);
                     unset($_SESSION['check_out_date']);
                     unset($_SESSION['categories']);
