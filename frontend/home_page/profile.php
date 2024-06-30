@@ -26,9 +26,9 @@
     <div class="container mt-5">
         <h2>Profile</h2>
         <?php 
-        if(isset($_GET['error'])){
-            echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
-        }
+            if(isset($_GET['error'])){
+                echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
+            }     
         ?>
         <form action="../../backend/update_profile.php" method="post">
             <input type="hidden" name="user_id" value="<?php echo $user['user_id']; ?>">

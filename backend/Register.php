@@ -16,32 +16,32 @@
 
         // validate password and confirm password
         if($password!==$confirm_password){
-            header("Location:../frontend/sign_up.php?error=password do not match");
+            header("Location:../frontend/sign_up.php?error=Password Do Not Match");
         }
 
         // validate email
-        if(!filter_var($e, FILTER_VALIDATE_EMAIL)){
-            header("Location: ../frontend/home_page/profile.php?error=Invalid email format");
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+            header("Location: ../frontend/sign_up.php?error=Invalid Email Format");
             exit();
         }
 
         // validate password length minimum 8 and maximum length 16 
-        if(strlen($password < 8 )||strlen($password > 16)){
-            header("Location: ../frontend/sign_up.php?error=password must be between 8 and 16 characters");
+        if(strlen($password) < 8||strlen($password) > 16){
+            header("Location: ../frontend/sign_up.php?error=Password Must Be Between 8 and 16 Characters.");
             exit();
         }
 
         $sql = "SELECT * FROM users WHERE username=?";
         $stmt = mysqli_stmt_init($conn);
         if(!mysqli_stmt_prepare($stmt,$sql)){
-            header("Location: ../frontend/sign_up.php?error=SQL error");
+            header("Location: ../frontend/sign_up.php?error=SQL error.");
             exit();
         }else{
             mysqli_stmt_bind_param($stmt, "s", $username);
             mysqli_stmt_execute($stmt);
             $result = mysqli_stmt_get_result($stmt);
             if(mysqli_num_rows($result)>0){
-                header("Location: ../frontend/sign_up.php?error=username already taken");
+                header("Location: ../frontend/sign_up.php?error=Username Already Taken.");
                 exit();
             }
         }
@@ -56,7 +56,7 @@
             mysqli_stmt_execute($stmt);
             $result = mysqli_stmt_get_result($stmt);
             if(mysqli_num_rows($result)>0){
-                header("Location: ../frontend/sign_up.php?error=email already taken");
+                header("Location: ../frontend/sign_up.php?error=Email Already Taken");
                 exit();
             }
         }
@@ -69,7 +69,7 @@
         }else{
             mysqli_stmt_bind_param($stmt, "sss", $username, $email, $password);
             mysqli_stmt_execute($stmt);
-            header("Location: ../frontend/index.php?error=successfully registered");
+            header("Location: ../frontend/index.php?error=Successfully Registered");
             exit();
         }
 

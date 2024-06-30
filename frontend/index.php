@@ -5,18 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <style>
+        body{
+            background-color: #f2f2f2;
+        }
+
+        .form-container{
+            background-color: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary{
+            background-color: #116BE0;
+            border-color: #116BE0;
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <div class="row justify-content center">
+    <div class="container-fluid d-flex vh-100">
+        <div class="row justify-content-center align-self-center w-100">
             <div class="col-md-5">
                 <form action="../backend/login.php" method="post" class="p-4 border rounded-3">
-                    <h2>login</h2>
-                    <?php if (isset($_GET['error'])) { ?>
-
-                        <p class="text-danger"><?php echo $_GET['error']; ?></p>
-
-                    <?php } ?> 
+                    <h2 class="text-center">Login</h2>
+                    <?php 
+                    if(isset($_GET['error'])){
+                        echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
+                    }elseif(isset($_GET['success'])){
+                        echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
+                    }           
+                    ?> 
 
                     <div class="mb-3">
                         <label for="username" class="form-label">Username</label>
@@ -38,8 +56,6 @@
             </div>
         </div>
     </div>
-    
-
     
 </body>
 </html>

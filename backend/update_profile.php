@@ -10,13 +10,13 @@
 
         // validate email
         if(!filter_var($e, FILTER_VALIDATE_EMAIL)){
-            header("Location: ../frontend/home_page/profile.php?error=Invalid email format");
+            header("Location: ../frontend/home_page/profile.php?error=Invalid Email Format");
             exit();
         }
 
         //validate phone number
         if(!preg_match("/^[0-9]{10,12}$/", $pn)){
-            header("Location: ../frontend/home_page/profile.php?error=Invalid phone number format");
+            header("Location: ../frontend/home_page/profile.php?error=Invalid Phone Number Format");
             exit();
         }
 
@@ -35,12 +35,12 @@
             header("Location: ../frontend/home_page/home.php?success=Profile Update Successful");
             exit();
         }else{
-            header("Location: ../frontend/home_page/home.php?error=Profile update fail");
+            header("Location: ../frontend/home_page/home.php?error=Profile Update Failed");
             exit();
         }
         
     }else{
-        header("Location: ../frontend/home_page/home.php?error=request error");
+        header("Location: ../frontend/home_page/home.php?error=Request Error");
         exit();
     }
 ?>

@@ -4,6 +4,7 @@
     $query = "SELECT * FROM rooms";
     $result = mysqli_query($conn, $query);
 ?>
+<div class="overflow">
 <?php
     if($result){
         while($row = mysqli_fetch_assoc($result)){

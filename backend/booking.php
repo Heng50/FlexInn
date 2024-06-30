@@ -61,7 +61,7 @@
                 }
             }
         }else{
-            echo "Please fill all the fields";
+            echo "Please fill All The Fields";
         }
     }
 ?>

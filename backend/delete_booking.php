@@ -3,7 +3,7 @@
     session_start();
     
     if(!isset($_SESSION['user_id'])){
-        header("Location: ../frontend/index.php?error=session expired");
+        header("Location: ../frontend/index.php?error=Session Expired");
     }
 
     if(isset($_GET['booking_id'])){
@@ -14,9 +14,9 @@
         $stmt->bind_param("i", $booking_id);
 
         if($stmt->execute()){
-            header("Location: ../frontend/home_page/bookings.php?success=booking deleted");
+            header("Location: ../frontend/home_page/bookings.php?success=Booking Deleted");
         }else{
-            header("Location: ../frontend/home_page/bookings.php?error=booking not deleted");
+            header("Location: ../frontend/home_page/bookings.php?error=Booking Not Deleted");
         }
     }
 ?>

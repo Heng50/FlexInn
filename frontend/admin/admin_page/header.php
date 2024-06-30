@@ -16,8 +16,8 @@ if (isset($_SESSION['admin_id']) && isset($_SESSION['admin_name'])) {
 <body>
     <div class="col-md-12">
         <h1>Hello, <?php echo $_SESSION['admin_name']; ?></h1>
-
-        <div class="row">
+        <a href="../../../backend/admin/admin_logout.php">Logout</a>
+          <div class="row">
                <div class="col-md-12">
                     <nav>
                          <ul class="nav nav-tabs mt-4">
@@ -37,8 +37,6 @@ if (isset($_SESSION['admin_id']) && isset($_SESSION['admin_name'])) {
                     </nav>
                </div>
           </div>
-
-        <a href="../../../backend/admin/admin_logout.php">Logout</a>
     </div>
 </body>
 </html>

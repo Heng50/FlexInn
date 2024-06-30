@@ -43,10 +43,10 @@
             $stmt->bind_param('iii', $eb, $amount_paid, $bid);
 
             if($stmt->execute()){
-                header('Location: ../frontend/home_page/bookings.php?success=Update booking successful');
+                header('Location: ../frontend/home_page/bookings.php?success=Update Booking Successful');
                 exit();
             }else{
-                header('Location: ../frontend/home_page/bookings.php?error=Failed to update booking');
+                header('Location: ../frontend/home_page/bookings.php?error=Failed Update Booking');
                 exit();
             }
         }

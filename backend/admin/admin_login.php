@@ -13,13 +13,13 @@
         $pass = validate($_POST['password']);
 
         if (empty($username) || empty($pass)){
-            header("Location:../../frontend/admin/index.php?error=Please fill in all before proceed");
+            header("Location:../../frontend/admin/index.php?error=Please fill In All Before Proceed");
             exit();
         }else{
             $sql = "SELECT * FROM admin WHERE admin_name=? AND admin_password=?";
             $stmt = mysqli_stmt_init($conn);
             if (!mysqli_stmt_prepare($stmt, $sql)){
-                header("Location: ../../frontend/admin/index.php?error=SQL error");
+                header("Location: ../../frontend/admin/index.php?error=SQL error.");
                 exit();
             }else{
                 mysqli_stmt_bind_param($stmt, "ss", $username, $pass);
@@ -31,7 +31,7 @@
                     header("Location: ../../frontend/admin/admin_page/admin_home.php");  
                     exit();   
                 }else {
-                    header("Location: ../../frontend/admin/index.php?error=Incorect User name or password");
+                    header("Location: ../../frontend/admin/index.php?error=Incorect Username or Password");
                     exit();
                 }
             }

@@ -7,28 +7,36 @@
     <link rel="stylesheet" href="../../css/bootstrap.min.css">
 </head>
 <body>
-    <div class="container">
-        <form action="../../backend/admin/admin_login.php" method="post">
-        <h2 class="mb-4">Admin</h2>
+    <div class="container-fluid d-flex vh-100">
+        <div class="row justify-content-center align-self-center w-100">
+            <div class="col-md-6">
+                <form action="../../backend/admin/admin_login.php" method="post" class="p-4 border rounded-3">
+                <h2 class="mb-4 text-center">Admin</h2>
 
-        <div class="form-group">
-            <label for="">Username:</label>
-            <input type="text" name="username" class="form-control">
+                <div class="mb-3">
+                    <label for="">Username:</label>
+                    <input type="text" name="username" class="form-control">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="">Password:</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success">Login</button>                
+                </div>
+
+
+                <?php if (isset($_GET['error'])) { ?>
+
+                    <p class="text-danger mt-3"><?php echo $_GET['error']; ?></p>
+
+                <?php } ?> 
+                </form>                
+            </div>
+
         </div>
-        
-        <div class="form group">
-            <label for="">Password:</label>
-            <input type="password" name="password" class="form-control">
-        </div>
-        <button type="submit" class="btn btn-success">Login</button>
-
-        <?php if (isset($_GET['error'])) { ?>
-
-            <p class="text-danger mt-3"><?php echo $_GET['error']; ?></p>
-
-        <?php } ?> 
-        </form>
     </div>
-    
 </body>
 </html>

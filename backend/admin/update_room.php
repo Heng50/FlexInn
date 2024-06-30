@@ -16,7 +16,7 @@
             $stmt_check->store_result();
 
             if($stmt_check->num_rows > 0){
-                header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Room number already exists');
+                header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Room Number Already Exists.');
             }
 
             $stmt_check->close();
@@ -28,19 +28,19 @@
                 // check if image file is fake or not
                 $check = getimagesize($_FILES["room_image"]["tmp_name"]);
                 if($check === false){
-                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File is not an image');
+                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File is not an image.');
                     exit();
                 }
 
                 // check if file already exists
                 if(file_exists($target_file)){
-                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File already exists');
+                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File already exists.');
                     exit();
                 }
 
                 // check file size (limit to 2MB)
                 if($_FILES["room_image"]["size"] > 2000000){
-                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File is too large');
+                    header('Location: ../../frontend/admin/admin_page/room_directory.php?error=File is too large.');
                     exit();
                 }
 
@@ -78,14 +78,14 @@
             }
 
             if($stmt->execute()){
-                header('Location: ../../frontend/admin/admin_page/room_directory.php?success=Room update successfully');
+                header('Location: ../../frontend/admin/admin_page/room_directory.php?success=Room Update Successfully.');
             }else{
-                header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Error updating room');
+                header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Error updating room.');
             }
 
             $stmt->close();
         }else{
-            header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Please fill in all');
+            header('Location: ../../frontend/admin/admin_page/room_directory.php?error=Please fill in all.');
         }
     }else{
         header('Location: ../../frontend/admin/admin_page/room_directory.php');
