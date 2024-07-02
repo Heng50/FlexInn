@@ -6,7 +6,7 @@
     
 ?>
 
-    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#add_room">
+    <button class="btn btn-success mt-4" data-bs-toggle="modal" data-bs-target="#add_room">
         add room
     </button>
 
@@ -93,7 +93,7 @@
                             <label for="ppn" class="form-label">Price Per Night</label>
                             <input type="number" class="form-control" name="price_per_night" id="ppn" required>
                         </div>
-                        <button type="submit" class="btn btn-success">Save Changes</button>
+                        <button type="submit" class="btn btn-accent text-white ">Save Changes</button>
                     </form>
                 </div>
             </div>
@@ -125,13 +125,13 @@
                             echo "<td>".htmlspecialchars($row['categories'])."</td>";
                             echo "<td>".htmlspecialchars($row['price_per_night'])."</td>";
                             echo "<td>
-                                <button class='btn btn-success' data-bs-toggle='modal' data-bs-target='#edit_room_modal' 
+                                <button class='btn btn-accent text-white' data-bs-toggle='modal' data-bs-target='#edit_room_modal' 
                                 data-room-id='".$row['room_id']."' data-room-number='".$row['room_number']."' 
                                 data-room-image='".$row['image_name']."' data-room-detail='".$row['room_detail']."'
                                 data-categories='".$row['categories']."' data-price='".$row['price_per_night']."'>
                                 Edit</button>
 
-                                <a href='../../../backend/admin/delete_room.php?room_id=".$row['room_id']."'>Delete</a>
+                                <a href='../../../backend/admin/delete_room.php?room_id=".$row['room_id']."' class='btn btn-accent text-white'>Delete</a>
                             </td>";
                             echo "</tr>";
                         }

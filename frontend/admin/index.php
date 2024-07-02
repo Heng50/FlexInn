@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.min.css">
 </head>
 <body>
-    <div class="container-fluid d-flex vh-100">
+    <div class="container-fluid d-flex vh-100 bg-primary">
         <div class="row justify-content-center align-self-center w-100">
             <div class="col-md-6">
-                <form action="../../backend/admin/admin_login.php" method="post" class="p-4 border rounded-3">
+                <form action="../../backend/admin/admin_login.php" method="post" class="p-4 border rounded-3 bg-secondary">
                 <h2 class="mb-4 text-center">Admin</h2>
 
                 <div class="mb-3">

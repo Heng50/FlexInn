@@ -104,10 +104,9 @@
                                 echo "<td>".$row['check_out_date']."</td>";
                                 echo "<td>".$row['amount_paid']."</td>";
                                 echo "<td>
-                                    <a href='../../../backend/admin/manage_booking.php?booking_id={$row['booking_id']} & section=check_in_time' class='btn btn-primary' role='button' aria-pressed='true'> Check-In </a>
+                                    <a href='../../../backend/admin/manage_booking.php?booking_id={$row['booking_id']} & section=check_in_time' class='btn btn-accent text-white' role='button' aria-pressed='true'> Check-In </a>
 
-                                    <a href='../../../backend/admin/manage_booking.php?booking_id={$row['booking_id']} & section =check_out_time' class='btn btn-primary' role='button' aria-pressed='true'> Check-Out </a>
-
+                                    <a href='../../../backend/admin/manage_booking.php?booking_id={$row['booking_id']} & section =check_out_time' class='btn btn-accent text-white' role='button' aria-pressed='true'> Check-Out </a>
                                 </td>";
                                 echo "<tr>";
                             }

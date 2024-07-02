@@ -28,7 +28,7 @@
         <?php if (!empty($error)) { ?>
             <p class="text-danger"><?php echo htmlspecialchars($error); ?></p>
         <?php } ?>
-        <button type="submit" class="btn btn-primary mt-3">Booking</button>
+        <button type="submit" class="btn btn-secondary mt-3">Booking</button>
     </form>
     
     <div class="card-group d-flex">

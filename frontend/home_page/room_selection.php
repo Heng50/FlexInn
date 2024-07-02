@@ -71,7 +71,7 @@
                 }
             ?>
 
-            <input type="submit" class="btn btn-primary" value="Proceed to payment">
+            <input type="submit" class="btn btn-accent text-white" value="Proceed to payment">
 
         </form>
     </div>

@@ -11,16 +11,16 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['username'])) {
 <html>
 <head>
     <title>HOME</title>
-    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../css/main.min.css">
     <script src="../../js/bootstrap.bundle.min.js"></script>
 </head>
-<body>
+<body class="bg-light">
 
-     <nav class="navbar navbar-expand-lg navbar-light bg-light">
+     <nav class="navbar navbar-expand-lg navbar-light bg-secondary">
           <div class="container-lg">
                <a href="#" class="navbar-brand">
                <img src="" alt="Logo" width="30">
-               Bootstrap
+                    <span class="fw-bold h4 text-white">FlexInn</span>
                </a>
 
                <!-- Toggle button for mobile nav -->
@@ -33,23 +33,23 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['username'])) {
                     <ul class="navbar-nav">
                          <li class="nav-item" >
                               <a class="nav-link <?php
-                                   if ($current_page =='home.php') echo 'active'; ?>" href="home.php">Home</a>
+                                   if ($current_page =='home.php') echo 'active'; ?> text-white" href="home.php">Home</a>
                          </li>
                          <li class="nav-item">
                               <a class="nav-link <?php
-                                   if ($current_page =='room.php') echo 'active'; ?>" href="room.php">Room</a>
+                                   if ($current_page =='room.php') echo 'active'; ?> text-white" href="room.php">Rooms</a>
                          </li>
                          <li class="nav-item">
                               <a class="nav-link <?php
-                                   if ($current_page =='about_us.php') echo 'active'; ?>" href="about_us.php">About Us</a>                     
+                                   if ($current_page =='about_us.php') echo 'active'; ?> text-white" href="about_us.php">About Us</a>                     
                          </li>
                          <li class="nav-item">
                               <a class="nav-link <?php
-                                   if ($current_page =='bookings.php') echo 'active'; ?>" href="bookings.php">Bookings</a>                     
+                                   if ($current_page =='bookings.php') echo 'active'; ?> text-white" href="bookings.php">Bookings</a>                     
                          </li>
                     </ul>
                     <div class="dropdown">
-                         <img src="../image/User_Profile.png" alt="User Profile" class="img-thumbnail dropdown-toggle" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false"
+                         <img src="../image/User_Profile.png" alt="User Profile" class="img-thumbnail dropdown-toggle rounded-circle ms-3" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false"
                          style="
                               width: 50px;
                               height: 50px;

@@ -41,7 +41,7 @@
                         <label for="extra_bed" class="form-label">Extra bed:</label>
                         <input type="number" class="form-control" name="extra_bed" id="extra_bed" required>
                     </div>
-                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="submit" class="btn btn-accent">Update</button>
                 </form>
             </div>
         </div>
@@ -50,6 +50,24 @@
 
 <div class="tab-content mt-3">
     <div class="container mt-4">
+        <div class="modal fade" id="CancelBookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="CancelBookingLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        Cancel Booking Confirmation
+                    </div>
+
+                    <div class="modal-body">
+                        Are you Sure you want cancel this booking?
+                    </div>
+
+                    <div class="modal-footer">
+                        <a href="../../backend/delete_booking.php?booking_id=$booking_id" class="btn btn-accent">Yes</a>
+                        <button type="button" class="btn btn-accent" data-bs-dismiss="modal">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -72,13 +90,14 @@
                         echo "<td>".htmlspecialchars($check_in_date)."</td>";
                         echo "<td>".htmlspecialchars($check_out_date)."</td>";
                         echo "<td>".htmlspecialchars($amount_paid)."</td>";
-                        echo "<td><button class='btn btn-primary' data-bs-toggle='modal' data-bs-target='#update_booking_modal' 
+                        echo "<td><button class='btn btn-accent text-white' data-bs-toggle='modal' data-bs-target='#update_booking_modal' 
                         data-booking-id='$booking_id'
                         data-room-id='$room_id'
                         data-check-in-date='$check_in_date'
                         data-check-out-date='$check_out_date'
                         data-extra-bed=$extra_bed>Update</button>";
-                        echo "<a href='../../backend/delete_booking.php?booking_id=$booking_id'>Delete</a></td>";
+                        echo "<button type='button' class='btn btn-accent text-white' data-bs-toggle='modal' data-bs-target='#CancelBookingModal'>Cancel Booking</button>
+                        </td>";
                         echo "</tr>";
                     }
                 }else{

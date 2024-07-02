@@ -1,0 +1,17 @@
+// custom variables
+$primary: #F2F2F2;
+$secondary: #116BE0;
+
+@import "../node_modules/bootstrap/scss/_functions";
+@import "../node_modules/bootstrap/scss/_variables";
+
+$custom-theme-colors:(
+    "accent" :  #28A745
+);
+
+// merge it
+$theme-colors: map-merge($custom-theme-colors,$theme-colors);
+
+// Import bootstrap
+@import '../node_modules/bootstrap/scss/bootstrap';
+

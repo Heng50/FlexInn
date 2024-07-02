@@ -4,29 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/main.min.css">
     <style>
-        body{
-            background-color: #f2f2f2;
-        }
-
-        .form-container{
-            background-color: #fff;
-            border: 1px solid #ddd;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-
-        .btn-primary{
-            background-color: #116BE0;
-            border-color: #116BE0;
-        }
     </style>
 </head>
-<body>
-    <div class="container-fluid d-flex vh-100">
+<body >
+    <div class="container-fluid d-flex vh-100 bg-primary">
         <div class="row justify-content-center align-self-center w-100">
             <div class="col-md-5">
-                <form action="../backend/login.php" method="post" class="p-4 border rounded-3">
+                <form action="../backend/login.php" method="post" class="p-4 border rounded-3 bg-secondary shadow-lg">
                     <h2 class="text-center">Login</h2>
                     <?php 
                     if(isset($_GET['error'])){
@@ -46,7 +32,7 @@
                     </div>
 
                     <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">Login</button>
+                        <button type="submit" class="btn btn-accent">Login</button>
                     </div>
 
                     

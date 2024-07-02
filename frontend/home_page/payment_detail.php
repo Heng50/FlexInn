@@ -31,7 +31,7 @@
                 <input type="text" id="payment_input" name="payment_input" class="form-control">
             </div>
             
-            <button type="submit">Proceed</button>
+            <button type="submit" class="btn btn-accent text-white mt-3">Proceed</button>
         </form>
     </div>
 <?php require_once('footer.php'); ?>
