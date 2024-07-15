@@ -1,7 +1,5 @@
-</div>
-</section>
-<footer class="bg-light text-center text-dark py-3">
-        <p>&copy; <?php echo date("Y"); ?> My Website</p>
-</footer>    
+<footer class="bg-primary text-center text-dark py-3 border-top border-dark fw-bold">
+        <p>&copy; <?php echo date("Y"); ?> Small Inn Booking System</p>
+</footer>
 </body>
 </html>

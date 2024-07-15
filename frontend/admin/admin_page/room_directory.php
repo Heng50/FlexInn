@@ -5,43 +5,40 @@
     $result = mysqli_query($conn, $query);
     
 ?>
-
-    <button class="btn btn-success mt-4" data-bs-toggle="modal" data-bs-target="#add_room">
-        add room
-    </button>
+<main>
 
     <div class="modal fade" id="add_room" tab-index="-1" aria-labelledby="modal-title" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content bg-primary">
                 <div class="modal-header">
                     <h4 class="modal-title" id="modal-title">Add Room</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form action="../../../backend/admin/add_room.php" method="post" enctype="multipart/form-data">
-                        <label for="room_number" class="form-label">Room Number</label>
-                        <input type="text" name="room_number" id="room_number" class="form-control" placeholder="Enter new room name" required>
+                        <label for="room_number" class="form-label h6">Room Number: </label>
+                        <input type="text" name="room_number" id="room_number" class="form-control" placeholder="Enter new room number" required>
 
-                        <label for="room_image" class="form-label">Room Image</label>
+                        <label for="room_image" class="form-label h6 mt-3">Room Image: </label>
                         <input type="file" name="room_image" id="room_image" class="form-control" accept="image/*" required>
 
-                        <label for="room_detail" class="form-label">Room detail:</label>               
-                        <textarea name="room_detail" id="room_detail" rows="4" class="form-control" required></textarea>     
+                        <label for="room_detail" class="form-label h6 mt-3">Room detail:</label>               
+                        <textarea name="room_detail" id="room_detail" rows="4" class="form-control" placeholder="Enter new room detail" required></textarea>     
 
-                        <label for="categories" class="form-label">Room Category</label>
+                        <label for="categories" class="form-label h6 mt-3">Categories: </label>
                         <select name="categories" id="categories" class="form-select" required>
-                            <option value="single">Single</option>
-                            <option value="double">Double</option>
-                            <option value="twin">twin</option>
+                            <option value="Single">Single</option>
+                            <option value="Double">Double</option>
+                            <option value="Twin">Twin</option>
                         </select>
 
-                        <label for="price_per_night" class="form-label">Price Per Night</label>
-                        <input type="number" name="price_per_night" id="price_per_night" class="form-control" required>
+                        <label for="price_per_night" class="form-label h6 mt-3">Price Per Night: </label>
+                        <input type="number" name="price_per_night" id="price_per_night" step=".01" class="form-control" placeholder="Enter the price" required>
                 </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-success" data-bs-dismiss="modal" aria-label="close">Close</button>
-                            <button type="submit" class="btn btn-primary">Submit</button>
-                        </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-accent pe-4 ps-4 h6">Submit</button>
                     </form>
+                </div>
             </div>
         </div>
     </div>
@@ -57,32 +54,32 @@
 
     <div class="modal fade" id="edit_room_modal" tabindex="-1" aria-labelledby="edit_room_modal_label" aria-hidden="true">
         <div class="modal-dialog">
-            <div class="modal-content">
+            <div class="modal-content bg-primary">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="edit_room_modal_label">Edit Room</h4>
+                    <h4 class="modal-title justify-content-center" id="edit_room_modal_label">Edit Room</h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form id="edit_room_form" action="../../../backend/admin/update_room.php" method="post" enctype="multipart/form-data">
                         <input type="hidden" name="room_id" id="room_id">
                         <div class="mb-3">
-                            <label for="room_number" class="form-label">Room Number:</label>
+                            <label for="room_number" class="form-label fw-bold">Room Number:</label>
                             <input type="text" class="form-control" name="room_number" id="room_number" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="room_image" class="form-label">Room Image:</label>
+                            <label for="room_image" class="form-label fw-bold">Room Image:</label>
                             <input type="file" class="form-control" name="room_image" id="room_image" accept="image/*">
                             <img src="" alt="Current_room_image" id="current_ri" style="max-width: 100px; display:none;">
                         </div>
 
                         <div class="mb-3">
-                            <label for="room_detail" class="form-label">Room Detail:</label>
+                            <label for="room_detail" class="form-label fw-bold">Room Detail:</label>
                             <input type="text" name="room_detail" id="rd" class="form-control" rows="4" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="categories" class="form-label">Categories:</label>
+                            <label for="categories" class="form-label fw-bold">Categories:</label>
                             <select class="form-control" name="categories" id="categories" required>
                                 <option value="single">Single</option>
                                 <option value="double">Double</option>
@@ -90,18 +87,27 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label for="ppn" class="form-label">Price Per Night</label>
+                            <label for="ppn" class="form-label fw-bold">Price Per Night: </label>
                             <input type="number" class="form-control" name="price_per_night" id="ppn" required>
                         </div>
-                        <button type="submit" class="btn btn-accent text-white ">Save Changes</button>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-accent text-white ps-4 pe-4 h6">Save Changes</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="container mt-4">
-        <table class="table table-bordered">
+    <div class="container mt-3">
+        <div class="d-flex justify-content-end me-4 mb-3 h6">
+            <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#add_room">
+            <i class="bi bi-plus-lg"></i> Add Room
+            </button>            
+        </div>
+
+
+        <table class="table table-bordered shadow">
             <thead>
                 <tr>
                     <th>Room Number</th>
@@ -119,19 +125,19 @@
                     }else{
                         while($row = mysqli_fetch_assoc($result)){
                             echo "<tr>";
-                            echo "<td>".$row['room_number']."</td>";
-                            echo "<td><img src='../../../frontend/image/room_image/".htmlspecialchars($row['image_name'])."' alt='Room Image' width='100'></td>";
+                            echo "<td class=' text-center h5'>".$row['room_number']."</td>";
+                            echo "<td><img src='../../../frontend/image/room_image/".htmlspecialchars($row['image_name'])."' alt='Room Image' width='150' height='125'></td>";
                             echo "<td>".htmlspecialchars($row['room_detail'])."</td>";
                             echo "<td>".htmlspecialchars($row['categories'])."</td>";
-                            echo "<td>".htmlspecialchars($row['price_per_night'])."</td>";
-                            echo "<td>
-                                <button class='btn btn-accent text-white' data-bs-toggle='modal' data-bs-target='#edit_room_modal' 
+                            echo "<td class='text-center'>RM ". number_format(htmlspecialchars($row['price_per_night']),2)."</td>";
+                            echo "<td class='text-center'>
+                                <button class='btn btn-accent text-white me-2 h5' data-bs-toggle='modal' data-bs-target='#edit_room_modal' 
                                 data-room-id='".$row['room_id']."' data-room-number='".$row['room_number']."' 
                                 data-room-image='".$row['image_name']."' data-room-detail='".$row['room_detail']."'
                                 data-categories='".$row['categories']."' data-price='".$row['price_per_night']."'>
-                                Edit</button>
+                                <i class='bi bi-pencil-square'></i> Edit</button>
 
-                                <a href='../../../backend/admin/delete_room.php?room_id=".$row['room_id']."' class='btn btn-accent text-white'>Delete</a>
+                                <a href='../../../backend/admin/delete_room.php?room_id=".$row['room_id']."' class='btn btn-accent text-white h6'><i class='bi bi-trash h5'></i> Delete</a>
                             </td>";
                             echo "</tr>";
                         }
@@ -140,7 +146,6 @@
             </tbody>   
         </table>
     </div>
-
 <script src="../../../js/bootstrap.min.js"></script>
 <script src="../../../js/bootstrap.bundle.min.js"></script>
 <script>
@@ -172,4 +177,5 @@
         });
     });
 </script>
+</main>
 <?php require_once('footer.php'); ?>

@@ -9,16 +9,15 @@
     // switch query statement base on filter
     switch ($filter) {
         case 'day':
-            $_check = 'this is day';
             // Query for booking summary
             $query_summary = "SELECT COUNT(*) AS total_bookings, SUM(amount_paid) AS total_revenue, AVG(amount_paid) AS avg_daily_rate
             FROM bookings
-            WHERE check_in_date = CURDATE()";
+            WHERE check_in_date = CURDATE() AND booking_status != 'Cancelled'";
 
             $query_occupancy = "SELECT COUNT(DISTINCT b.room_id) AS occupied_rooms, COUNT(r.room_id) AS total_rooms
             FROM bookings b
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE b.check_in_date = CURDATE()";
+            WHERE b.check_in_date = CURDATE()  AND booking_status != 'Cancelled'";
 
 
             // detail booking information
@@ -26,21 +25,20 @@
             FROM bookings b
             INNER JOIN users u ON b.user_id = u.user_id
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE b.check_in_date = CURDATE()";
+            WHERE b.check_in_date = CURDATE()  AND booking_status != 'Cancelled'";
 
             break;
 
         case 'month':
-            $_check = 'this is month';
             // Query for booking summary
             $query_summary = "SELECT COUNT(*) AS total_bookings, SUM(amount_paid) AS total_revenue, AVG(amount_paid) AS avg_daily_rate
             FROM bookings
-            WHERE YEAR(check_in_date) = YEAR(CURDATE()) AND MONTH(check_in_date) = MONTH(CURDATE())";
+            WHERE YEAR(check_in_date) = YEAR(CURDATE()) AND MONTH(check_in_date) = MONTH(CURDATE()) AND booking_status != 'Cancelled'";
 
             $query_occupancy = "SELECT COUNT(DISTINCT b.room_id) AS occupied_rooms, COUNT(r.room_id) AS total_rooms
             FROM bookings b
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND MONTH(b.check_in_date) = MONTH(CURDATE())";
+            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND MONTH(b.check_in_date) = MONTH(CURDATE()) AND b.booking_status != 'Cancelled'";
 
 
             // detail booking information
@@ -48,21 +46,20 @@
             FROM bookings b
             INNER JOIN users u ON b.user_id = u.user_id
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND MONTH(b.check_in_date) = MONTH(CURDATE())";
+            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND MONTH(b.check_in_date) = MONTH(CURDATE()) AND booking_status != 'Cancelled'";
 
             break;
 
         case 'year':
-            $_check = 'this is year';
             // Query for booking summary
             $query_summary = "SELECT COUNT(*) AS total_bookings, SUM(amount_paid) AS total_revenue, AVG(amount_paid) AS avg_daily_rate
             FROM bookings
-            WHERE YEAR(check_in_date) = YEAR(CURDATE())";
+            WHERE YEAR(check_in_date) = YEAR(CURDATE()) AND booking_status != 'Cancelled'";
 
             $query_occupancy = "SELECT COUNT(DISTINCT b.room_id) AS occupied_rooms, COUNT(r.room_id) AS total_rooms
             FROM bookings b
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE YEAR(b.check_in_date) = YEAR(CURDATE())";
+            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND b.booking_status != 'Cancelled'";
 
 
             // detail booking information
@@ -70,11 +67,10 @@
             FROM bookings b
             INNER JOIN users u ON b.user_id = u.user_id
             INNER JOIN rooms r ON b.room_id = r.room_id
-            WHERE YEAR(b.check_in_date) = YEAR(CURDATE())";
+            WHERE YEAR(b.check_in_date) = YEAR(CURDATE()) AND b.booking_status != 'Cancelled'";
             break;
 
         default:
-            $_check = 'this is default';
             $query_summary = "SELECT COUNT(*) AS total_bookings, SUM(amount_paid) AS total_revenue, AVG(amount_paid) AS avg_daily_rate
             FROM bookings";
 
@@ -105,16 +101,16 @@
         $occupancy_rate = 0; // Handle division by zero case
     }
 
-    
-    echo "<h4>". $_check ."</h4>";
-    echo "<h2>Booking Report</h2>";
-    echo "<p>Total bookings: " . $row_summary['total_bookings'] . "</p>";
-    echo "<p>Total revenue: RM " . number_format($row_summary['total_revenue'], 2) . "</p>";
-    echo "<p>Average daily rate: RM " . number_format($row_summary['avg_daily_rate'], 2) . "</p>";
-    echo "<p>Occupancy rate: " . number_format($occupancy_rate, 2) . "%</p>";
+    echo "<h2 class='text-center'>Booking Report</h2>";
+    echo "<div class='container-lg' style='font-size:20px'>";
+    echo "<p><b>Total bookings: </b> " . $row_summary['total_bookings'] . "</p>";
+    echo "<p><b>Total revenue: </b>RM " . number_format($row_summary['total_revenue'], 2) . "</p>";
+    echo "<p><b>Average daily rate: </b>RM " . number_format($row_summary['avg_daily_rate'], 2) . "</p>";
+    echo "<p><b>Occupancy rate: </b> " . number_format($occupancy_rate, 2) . "%</p>";
+    echo "</div>";
 
     if ($result_booking_data->num_rows > 0) {
-        echo "<table class='table table-striped'>
+        echo "<table class='table shadow'>
                 <thead>
                     <tr>
                         <th>Booking ID</th>
@@ -130,18 +126,24 @@
 
         // output each booking row
         while($row = $result_booking_data->fetch_assoc()) {
+            $checkOutDate = new DateTime($row['check_out_date']);
+            $formattedCheckOutDate = $checkOutDate->format('d M Y');
+        
+            $checkInDate = new DateTime($row['check_in_date']);
+            $formattedCheckInDate = $checkInDate->format('d M Y');
+
             echo "<tr>
                     <td>" . $row["booking_id"] . "</td>
-                    <td>" . $row["username"] . "</td>
+                    <th>" . $row["username"] . "</th>
                     <td>" . $row["room_number"] . "</td>
                     <td>" . $row["categories"] . "</td>
-                    <td>" . $row["check_in_date"] . "</td>
-                    <td>" . $row["check_out_date"] . "</td>
+                    <td>" . $formattedCheckInDate . "</td>
+                    <td>" . $formattedCheckOutDate . "</td>
                     <td>RM " . number_format($row["amount_paid"], 2) . "</td>
                 </tr>";
         }
     }else{
-        echo "<h4>No bookings</h4>";
+        echo "<div class='h5 mt-2 text-center'>No bookings available.</div>";
     }
 
     echo "</tbody></table>";

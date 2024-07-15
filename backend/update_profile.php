@@ -32,15 +32,15 @@
         
         if($stmt->execute()){
             $_SESSION['username'] = $un;
-            header("Location: ../frontend/home_page/home.php?success=Profile Update Successful");
+            header("Location: ../frontend/home_page/profile.php?success=Profile Update Successful");
             exit();
         }else{
-            header("Location: ../frontend/home_page/home.php?error=Profile Update Failed");
+            header("Location: ../frontend/home_page/profile.php?error=Profile Update Failed");
             exit();
         }
         
     }else{
-        header("Location: ../frontend/home_page/home.php?error=Request Error");
+        header("Location: ../frontend/home_page/profile.php?error=Request Error");
         exit();
     }
 ?>

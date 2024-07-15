@@ -21,11 +21,11 @@ if($_SERVER['REQUEST_METHOD']=='POST'){
             exit();
         }else{
             $query="
-                SELECT r.room_id, r.room_number, r.room_detail, r.price_per_night
+                SELECT r.room_id, r.room_number, r.price_per_night, r.room_detail, r.image_name, r.categories 
                 FROM rooms r 
                 LEFT JOIN bookings b ON r.room_id = b.room_id
-                AND (? < b.check_out_date) AND (? > b.check_in_date)
-                WHERE r.categories = ? AND b.room_id IS NULL
+                AND (? < b.check_out_date) AND (? > b.check_in_date) AND b.booking_status != 'Cancelled'
+                WHERE r.categories = ? AND b.room_id IS NULL 
             ";
             $stmt = $conn->prepare($query);
             if ($stmt === false) {

@@ -1,12 +1,29 @@
+// // import primary font
+// @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+
+// // import secondary font
+// @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3&display=swap');
+
+// import font
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Source+Sans+3&display=swap');
+
+// define font families
+$font-family-primary:'Montserrat', sans-serif;
+$font-family-secondary: 'Source Sans 3', sans-serif;
+
 // custom variables
-$primary: #F2F2F2;
-$secondary: #116BE0;
+$primary: #EEEBDD;
+$secondary: #810000;
+$accent: #CE1212;
 
 @import "../node_modules/bootstrap/scss/_functions";
 @import "../node_modules/bootstrap/scss/_variables";
 
+// override Bootstrap's default font family
+$font-family-sans-serif : $font-family-primary !default;
+
 $custom-theme-colors:(
-    "accent" :  #28A745
+    "accent" : $accent
 );
 
 // merge it
@@ -15,3 +32,22 @@ $theme-colors: map-merge($custom-theme-colors,$theme-colors);
 // Import bootstrap
 @import '../node_modules/bootstrap/scss/bootstrap';
 
+// create utility classes for font families
+body {
+    font-family: $font-family-secondary;
+}
+
+h1,h2,h3,h4,h5,h6{
+    font-family: $font-family-primary;
+}
+
+// Custom form-select
+.form-select{
+    &:hover{
+        border-color: $accent;
+    }
+
+    &:focus{
+        border-color: $accent;
+    }
+}

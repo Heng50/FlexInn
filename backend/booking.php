@@ -2,7 +2,7 @@
     require('db_conn.php');
     session_start();
     if($_SERVER['REQUEST_METHOD']=='POST'){
-        if(!empty($_SESSION['check_in_date']) && !empty($_SESSION['check_out_date']) && !empty($_SESSION['categories']) && !empty($_SESSION['room_id']) && !empty($_SESSION['card_number'])){
+        if(!empty($_SESSION['check_in_date']) && !empty($_SESSION['check_out_date']) && !empty($_SESSION['categories']) && !empty($_SESSION['room_id'])){
 
             function validate($data){
                 $data=trim($data);  //ignore the space between front and end
@@ -16,7 +16,8 @@
             $categories = validate($_SESSION['categories']);
             $room_id = validate($_SESSION['room_id']);
             $user_id = validate($_SESSION['user_id']);
-            $card_number = validate($_SESSION['card_number']);
+            // $card_number = validate($_SESSION['card_number']);
+            $booking_status = 'Completed';
             
             $price_query = "SELECT price_per_night FROM rooms WHERE room_id=?";
             $price_stmt = $conn->prepare($price_query);
@@ -42,12 +43,12 @@
                 
                 $current_date_time = date('Y-m-d H:i:s');
 
-                $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,amount_paid,payment_date_time,card_number) VALUES (?,?,?,?,?,?,?,?)";
+                $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,booking_status,amount_paid,payment_date_time) VALUES (?,?,?,?,?,?,?,?)";
                 $stmt = $conn->prepare($query);
                 if($stmt === false){
                     die('Prepare failed: ' . htmlspecialchars($conn->error));
                 }
-                $stmt->bind_param('iiississ', $user_id, $room_id, $extra_bed, $check_in_date, $check_out_date, $amount_paid, $current_date_time, $card_number);
+                $stmt->bind_param('iiisssis', $user_id, $room_id, $extra_bed, $check_in_date, $check_out_date, $booking_status, $amount_paid, $current_date_time);
 
                 if($stmt->execute()){
                     header('Location: ../frontend/home_page/home.php?success=Booking Success');
@@ -55,7 +56,7 @@
                     unset($_SESSION['check_out_date']);
                     unset($_SESSION['categories']);
                     unset($_SESSION['room_id']);
-                    unset($_SESSION['card_number']);
+                    // unset($_SESSION['card_number']);
                 }else{
                     echo "Error" . htmlspecialchars($stmt->error);
                 }

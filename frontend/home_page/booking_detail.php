@@ -1,22 +1,62 @@
-<?php require_once('header.php'); ?>
-    <div class="container mt-5">
-        <div class="card">
-            <div class="card-header bg-secondary text-white">
+<?php 
+    require_once 'header.php'; 
+    include '../../backend/db_conn.php';
+    $sql = "SELECT room_number FROM rooms WHERE room_id = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $_SESSION['room_id']);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $room = $result->fetch_assoc();
+
+    $checkInDate = new DateTime($_SESSION['check_in_date']);
+    $formattedCheckInDate = $checkInDate->format('d M Y');
+    
+    $checkOutDate = new DateTime($_SESSION['check_out_date']);
+    $formattedCheckOutDate = $checkOutDate->format('d M Y');
+?>
+    <div class="container mt-4">
+        <div class="card rounded-4 shadow-lg border border-3 border-secondary bg-primary">
+            <div class="card-header bg-secondary text-white h6 text-center m-3 rounded-3">
                 Booking Confirmation
-            </div>
-            <div class="card-body">
-                <p>Username: <?php echo $_SESSION['username']; ?></p>
-                <p>Check In: <?php echo $_SESSION['check_in_date']; ?></p>
-                <p>Check Out: <?php echo $_SESSION['check_out_date']; ?></p>
-                <p>Categories: <?php echo $_SESSION['categories']; ?></p>
-                <p>Room ID: <?php echo $_SESSION['room_id']; ?></p>
-                <p>Card Number: <?php echo $_SESSION['card_number']; ?></p>
+            </div>                
+
+            <div class="card-body ms-5" style="font-size: 20px">
+                <div class="row mb-2">
+                    <div class="col-3"><b>Username</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $_SESSION['username']; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Check-In Date</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $formattedCheckInDate; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Check-Out Date</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $formattedCheckOutDate; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Categories</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $_SESSION['categories']; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Room Number</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $room['room_number']; ?></div>
+                </div>
+                <!-- <div class="row mb-2">
+                    <div class="col-3"><b>Card Number:</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $_SESSION['card_number']; ?></div>
+                </div> -->
             </div>
         </div>
-        <div class="d-grid gap-2 col-6 mx-auto">
+        <div class="d-grid col-6 mx-auto">
             <form action="../../backend/booking.php" method="post" class="text-center">
-                <button type="submit" class="btn btn-accent text-white mt-2 btn-lg">Confirm Booking</button>
+                <button type="submit" class="btn btn-accent text-white mt-3 btn-lg h6">Confirm Booking</button>
             </form>
         </div>
     </div>
-<?php require_once('footer.php'); ?>
+<?php require_once 'footer.php'; ?>
