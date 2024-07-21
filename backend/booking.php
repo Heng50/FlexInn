@@ -1,5 +1,5 @@
 <?php
-    require('db_conn.php');
+    require 'db_conn.php';
     session_start();
     if($_SERVER['REQUEST_METHOD']=='POST'){
         if(!empty($_SESSION['check_in_date']) && !empty($_SESSION['check_out_date']) && !empty($_SESSION['categories']) && !empty($_SESSION['room_id'])){
@@ -16,8 +16,7 @@
             $categories = validate($_SESSION['categories']);
             $room_id = validate($_SESSION['room_id']);
             $user_id = validate($_SESSION['user_id']);
-            // $card_number = validate($_SESSION['card_number']);
-            $booking_status = 'Completed';
+            $booking_status = 'Pending';
             
             $price_query = "SELECT price_per_night FROM rooms WHERE room_id=?";
             $price_stmt = $conn->prepare($price_query);
@@ -40,7 +39,7 @@
                 $extra_bed_price = 60;
                 $extra_bed = 0;
                 $amount_paid = ($price * $days) + ($extra_bed_price * $extra_bed);
-                
+
                 $current_date_time = date('Y-m-d H:i:s');
 
                 $query = "INSERT INTO bookings (user_id,room_id,extra_bed,check_in_date,check_out_date,booking_status,amount_paid,payment_date_time) VALUES (?,?,?,?,?,?,?,?)";
@@ -51,14 +50,22 @@
                 $stmt->bind_param('iiisssis', $user_id, $room_id, $extra_bed, $check_in_date, $check_out_date, $booking_status, $amount_paid, $current_date_time);
 
                 if($stmt->execute()){
-                    header('Location: ../frontend/home_page/home.php?success=Booking Success');
+                    // Get the last inserted booking ID
+                    $booking_id = $stmt->insert_id;
+
+                    $_SESSION['booking_id'] = $booking_id;
+                    $_SESSION['amount_paid'] = $amount_paid;
+
                     unset($_SESSION['check_in_date']);
                     unset($_SESSION['check_out_date']);
                     unset($_SESSION['categories']);
                     unset($_SESSION['room_id']);
-                    // unset($_SESSION['card_number']);
+                    header('Location: ../frontend/home_page/payment_detail.php');
+                    exit();
+
                 }else{
                     echo "Error" . htmlspecialchars($stmt->error);
+                    
                 }
             }
         }else{

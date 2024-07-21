@@ -12,6 +12,16 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
 <!DOCTYPE html>
 <html>
 <head>
+     <meta http-equiv="Content-Security-Policy" content="
+     default-src 'self'; 
+     script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.paypal.com https://*.paypal.com; 
+     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+     font-src 'self' https://fonts.gstatic.com; 
+     connect-src 'self' https://www.sandbox.paypal.com; 
+     img-src 'self' data: https://www.paypalobjects.com; 
+     frame-src 'self' https://www.sandbox.paypal.com;">
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HOME</title>
     <link rel="stylesheet" href="../../css/main.min.css">
     <link rel="icon" href="../image/Logo-head.svg" type="image/svg+xml">
@@ -67,6 +77,27 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
                width: 95%;
                height: 95%;
                object-fit: cover;
+          }
+
+          .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 1000;
+            display: none;
+          }
+
+          .overlay.hidden {
+               display: none;
+          }
+
+          #paypal-button-container{
+               max-width: 400px; /* Adjust the max-width as needed */
+               min-width:200px;
+               width: 100%;
           }
     </style>
 </head>

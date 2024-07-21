@@ -13,7 +13,7 @@
 
             $_SESSION['room_id'] = validate($_POST['room_id']);
             // $_SESSION['error']=$_SESSION['room_id'];
-            header('Location: payment_detail.php');
+            header('Location: booking_detail.php');
             exit();
         }else{
             $_SESSION['error']="something went wrong";
