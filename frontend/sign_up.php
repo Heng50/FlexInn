@@ -17,19 +17,37 @@
     </style>
 </head>
 <body class="bg-primary">
+    <div class="toast-container top-0 start-50 translate-middle-x">
+        <?php 
+        if(isset($_GET['error'])){
+            echo '
+            <div id="errorToast" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ' . htmlspecialchars($_GET['error']) . '
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>';
+        } elseif(isset($_GET['success'])){
+            echo '
+            <div id="successToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="5000">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ' . htmlspecialchars($_GET['success']) . '
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>';
+        }
+        ?> 
+    </div>
+
     <div class="container-fluid d-flex vh-100 justify-content-center align-items-center">
         <div class="card bg-primary border border-secondary border-4 shadow rounded-4" style="width:35%;">
             <div class="card-body">
                 <form action="../backend/Register.php" method="post">
                 <h2 class="text-center text-secondary mt-3 mb-3">Sign Up</h2>
-
-                <?php 
-                    if(isset($_GET['error'])){
-                        echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
-                    }elseif(isset($_GET['success'])){
-                        echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
-                    } 
-                ?>  
                 
                 <div class="input-group mb-3">
                     <span class="input-group-text" id="username"><i class="bi bi-person-fill"></i></span>
@@ -62,6 +80,22 @@
         </div>
 
     </div>
-    
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize and show toast if exists
+            var errorToastEl = document.getElementById('errorToast');
+            if (errorToastEl) {
+                var errorToast = new bootstrap.Toast(errorToastEl);
+                errorToast.show();
+            }
+            
+            var successToastEl = document.getElementById('successToast');
+            if (successToastEl) {
+                var successToast = new bootstrap.Toast(successToastEl);
+                successToast.show();
+            }
+        });
+    </script>
 </body>
 </html>

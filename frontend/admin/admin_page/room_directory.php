@@ -7,6 +7,7 @@
 ?>
 <main>
 
+    <!-- Add room Modal -->
     <div class="modal fade" id="add_room" tab-index="-1" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content bg-primary">
@@ -51,7 +52,7 @@
         } 
     ?>
 
-
+    <!-- Edit room Modal -->
     <div class="modal fade" id="edit_room_modal" tabindex="-1" aria-labelledby="edit_room_modal_label" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content bg-primary">
@@ -75,7 +76,7 @@
 
                         <div class="mb-3">
                             <label for="room_detail" class="form-label fw-bold">Room Detail:</label>
-                            <input type="text" name="room_detail" id="rd" class="form-control" rows="4" required>
+                            <textarea name="room_detail" id="rd" rows="4" class="form-control" placeholder="Enter new room detail" required></textarea>  
                         </div>
 
                         <div class="mb-3">

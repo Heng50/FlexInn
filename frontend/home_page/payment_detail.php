@@ -3,42 +3,30 @@
     require_once '../../backend/config.php';
     require_once '../../backend/db_conn.php';
 
-
-    // if($_SERVER['REQUEST_METHOD']=='POST'){
-    //     function validate($data){
-    //         $data=trim($data);  //ignore the space between front and end
-    //         $data=stripslashes($data); // ignore '/'
-    //         $data=htmlspecialchars($data);  //
-    //         return $data;
-    //     }
-
-    //     if(isset($_POST['payment_input'])){
-    //         $payment_input=validate($_POST['payment_input']);
-    //         if(empty($_POST['payment_input'])){
-    //             $_SESSION['error'] = 'Please enter payment information';
-    //         }elseif(!preg_match('/^[0-9\s-]+$/', $payment_input)){
-    //             $_SESSION['error'] = 'Please enter valid payment information';
-    //         }else{
-    //             $_SESSION ['card_number'] = $payment_input;
-    //             header('location: booking_detail.php');
-    //         }
-    //     }
-    // }
 ?>
 <main>
-    <div class="text-center">
-        <h2><?php echo $_SESSION['booking_id']; ?></h2>
-        <br> 
-        <h3><?php echo $_SESSION['amount_paid']; ?></h3>   
-        <br>
-        <!-- Display status message -->
-        <div id="paymentResponse" class="hidden"></div>
+    
+    <div class="d-flex justify-content-center bg-primary mt-3">
+        <div class="card rounded-4 shadow-lg border border-3 border-secondary bg-primary" style="width: 30rem;">
+            <div class="card-header bg-secondary text-white h6 text-center m-3 rounded-3">
+                Payment 
+            </div>                
+            <div class="card-body text-center">
+                <div class="text-center">
+                    <!-- <h2><?php echo $_SESSION['booking_id']; ?></h2> -->
+                    <h5>Amount: RM <?php echo number_format($_SESSION['amount_paid'], 2); ?></h5>   
+                    <br>
+                    <!-- Display status message -->
+                    <div id="paymentResponse" class="hidden"></div>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <!-- Set up a container element for the button -->
+                    <div id="paypal-button-container"></div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="d-flex justify-content-center">
-        
-        <!-- Set up a container element for the button -->
-        <div id="paypal-button-container"></div>
-    </div>
+
 
     <!-- Include the PayPal JavaScript SDK -->
     <script src="https://www.paypal.com/sdk/js?client-id=<?php echo PAYPAL_SANDBOX?PAYPAL_SANDBOX_CLIENT_ID:PAYPAL_PROD_CLIENT_ID; ?>&currency=MYR"></script>
@@ -98,7 +86,8 @@
                     fetch('../../backend/payment_checkout.php', {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json'
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json' // Indicates the client expects JSON response
                         },
                         body: JSON.stringify(paymentDetails)
                     })

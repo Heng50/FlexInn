@@ -9,6 +9,7 @@ $paypal = new PaypalCheckout();
 
 $response = ['status' => 'error', 'message' => 'Unknown error occured'];
 
+
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     // Get the data
     $data = file_get_contents('php://input');
@@ -21,11 +22,14 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         exit();
     }
 
+
     // validate payment details
     if(isset($paymentDetails['order_id'])){
         try{
+            $order_id = $paymentDetails['order_id'];
             // validate order with paypal
-            $order_data = $paypal->validate($paymentDetails['order_id']);
+            $order_data = $paypal->validate($order_id);
+
 
             if($order_data){
                 $user_id = $paymentDetails['user_id'];
@@ -43,9 +47,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 $created_at = $paymentDetails['created_at'];
                 $updated_at = $paymentDetails['updated_at'];
 
-
+                
                 $stmt = $conn->prepare("INSERT INTO payments (user_id,booking_id, transaction_id,order_id, payment_method,amount, currency, status, payer_email, payer_id, merchant_id, merchant_email, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-
+                
                 $stmt->bind_param("iisssdssssssss",
                     $user_id,
                     $booking_id,
@@ -64,7 +68,6 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                 );
 
                 if($stmt->execute()){
-                    $stmt->close();
 
                     // update booking status to completed
                     $update_query = $conn->prepare("UPDATE bookings SET booking_status = 'completed' WHERE booking_id = ?");

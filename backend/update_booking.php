@@ -1,27 +1,40 @@
 <?php
     include('db_conn.php');
 
-    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    header('Content-Type: application/json');
 
-        function validate($data){
-            $data=trim($data);  //ignore the space between front and end
-            $data=stripslashes($data); // ignore '/'
-            $data=htmlspecialchars($data);  //
-            return $data;
+    $response = ['success' => false, 'message' => 'Unknown error occured.'];
+
+    if($_SERVER['REQUEST_METHOD'] == 'POST'){
+        // Get the data from the request body
+        $data = file_get_contents('php://input');
+        $json_data = json_decode($data, true);
+
+            // Validate the JSON input
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            echo json_encode(['success' => false, 'message' => 'Invalid JSON input']);
+            exit();
         }
 
-        $bid = validate($_POST['booking_id']);
-        $eb = validate($_POST['extra_bed']);
-        $ri = validate($_POST['room_id']);
-        $cid = validate($_POST['check_in_date']);
-        $cod = validate($_POST['check_out_date']);
+        if (!isset($json_data['booking_id'], $json_data['extra_bed'], $json_data['room_id'], $json_data['check_in_date'], $json_data['check_out_date'])) {
+            echo json_encode(['success' => false, 'message' => 'Missing required fields']);
+            exit();
+        }
+
+        $bid = $json_data['booking_id'];
+        $eb = $json_data['extra_bed'];
+        $ri = $json_data['room_id'];
+        $cid = $json_data['check_in_date'];
+        $cod = $json_data['check_out_date'];
 
         $extra_bed_price = 60;
 
         $price_query = "SELECT price_per_night FROM rooms WHERE room_id=?";
         $price_stmt = $conn->prepare($price_query);
         if($price_stmt === false){
-            die('Prepare failed: ' . htmlspecialchars($conn->error));
+            $response['message'] = 'Prepare failed: ' . htmlspecialchars($conn->error);
+            echo json_encode($response);
+            exit();
         }
         $price_stmt->bind_param('i', $ri);
         $price_stmt->execute();
@@ -43,15 +56,20 @@
             $stmt->bind_param('iii', $eb, $amount_paid, $bid);
 
             if($stmt->execute()){
-                header('Location: ../frontend/home_page/bookings.php?success=Update Booking Successful');
-                exit();
+                $response['success'] = true;
+                $response['message'] = 'Booking updated successfully';
             }else{
-                header('Location: ../frontend/home_page/bookings.php?error=Failed Update Booking');
-                exit();
+                $response['message'] = 'Failed to update booking';
             }
+            $stmt->close();
+        }else{
+            $response['message'] = 'Room not found';
         }
+        $price_stmt->close();
     }else{
-        header('Location: ../frontend/home_page/bookings.php');
-        exit();
+        $response['message'] = 'Invalid request method';
     }
+
+    echo json_encode($response);
+    $conn->close();
 ?>

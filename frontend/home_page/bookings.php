@@ -1,6 +1,7 @@
 <?php
-    require_once('header.php');
-    include('../../backend/db_conn.php');
+    require_once 'header.php';
+    include_once '../../backend/db_conn.php';
+    require_once('../../backend/config.php');
 
     $query="SELECT b.booking_id, b.room_id, r.room_number, r.categories, b.extra_bed, b.check_in_date, b.check_out_date, b.amount_paid 
     FROM bookings b
@@ -24,6 +25,7 @@
         echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
     } 
 ?>
+<div id="paymentResponse" class="hidden"></div>
 
 <!-- Edit Room Modal -->
 <div class="modal fade" id="update_booking_modal" tabindex="-1" aria-labelledby="update_booking_modal_label" aria-hidden="true">
@@ -36,14 +38,19 @@
             <div class="modal-body">
                 <form id="update_booking_form" action="../../backend/update_booking.php" method="post">
                     <input type="hidden" name="booking_id" id="booking_id">
+
+                    <!-- if not use these information , delete this information -->
                     <input type="hidden" name="room_id" id="room_id">
                     <input type="hidden" name="check_in_date" id="check_in_date">
                     <input type="hidden" name="check_out_date" id="check_out_date">
-                        <label for="extra_bed" class="form-label fw-bold">Extra bed:</label>
-                        <input type="number" class="form-control" name="extra_bed" id="extra_bed" required>
-                    </div>
-                    <button type="submit" class="btn btn-accent">Update</button>
+                    <label for="extra_bed" class="form-label fw-bold">Extra bed:</label>
+                    <input type="number" class="form-control" name="extra_bed" id="extra_bed" min="1" required>
+                    <!-- <button type="submit" class="btn btn-accent">Update</button> -->
                 </form>
+            </div>
+            <div class="modal-footer">
+                <!-- PayPal Button Container -->
+                <div id="paypal-button-container" style="width: 100%;"></div>
             </div>
         </div>
     </div>
@@ -74,6 +81,8 @@
                 </div>
             </div>
         </div>
+
+
         <table class="table shadow">
             <thead>
                 <tr>
@@ -129,37 +138,210 @@
 
 <script src="../../js/bootstrap.min.js"></script>
 <script src="../../js/bootstrap.bundle.min.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function(){
-        var update_booking_modal = document.getElementById('update_booking_modal');
-        update_booking_modal.addEventListener('show.bs.modal', function(event){
-            var button = event.relatedTarget;
-            var booking_id = button.getAttribute('data-booking-id');
-            var room_id = button.getAttribute('data-room-id');
-            var check_in_date = button.getAttribute('data-check-in-date');
-            var check_out_date = button.getAttribute('data-check-out-date');
-            var extra_bed = button.getAttribute('data-extra-bed');
 
-            var modal = update_booking_modal;
+<script src="https://www.paypal.com/sdk/js?client-id=<?php echo PAYPAL_SANDBOX?PAYPAL_SANDBOX_CLIENT_ID:PAYPAL_PROD_CLIENT_ID; ?>&currency=MYR"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const updateBookingModal = document.getElementById('update_booking_modal');
+        updateBookingModal.addEventListener('show.bs.modal', (event) => {
+            const button = event.relatedTarget;
+            const booking_id = button.getAttribute('data-booking-id');
+            const room_id = button.getAttribute('data-room-id');
+            const check_in_date = button.getAttribute('data-check-in-date');
+            const check_out_date = button.getAttribute('data-check-out-date');
+            let extra_bed = button.getAttribute('data-extra-bed');
+
+            extra_bed = (extra_bed && extra_bed > 0) ? extra_bed : 1;
+
+            const modal = updateBookingModal;
             modal.querySelector('#booking_id').value = booking_id;
             modal.querySelector('#room_id').value = room_id;
             modal.querySelector('#check_in_date').value = check_in_date;
             modal.querySelector('#check_out_date').value = check_out_date;
-            modal.querySelector('#extra_bed').value = extra_bed;
+            modal.querySelector('#extra_bed').value = extra_bed; // Set to 1 if no value provided
         });
+
+        // no solve yet
+        // const closeModalAndRemoveBackdrop = (modal_id) => {
+        //     // Select the modal element
+        //     const modalElement = document.getElementById(modal_id);
+        //     const myModal = new bootstrap.Modal(modalElement);
+
+        //     // Close the modal directly
+        //     myModal.hide();
+
+        //     // Remove the backdrop element
+        //     const backdrops = document.getElementsByClassName('modal-backdrop');
+        //     Array.from(backdrops).forEach(backdrop => {
+        //         if (backdrop) {
+        //             backdrop.parentNode.removeChild(backdrop);
+        //         }
+        //     });
+        // };
+
+        // const handle_refund = (transaction_id, amount) => {
+        //     fetch('../../backend/refund_payment.php', {
+        //         method: 'POST',
+        //         headers: {
+        //             'Content-Type': 'application/json'
+        //         },
+        //         body: JSON.stringify({
+        //             transaction_id: transaction_id,
+        //             amount: amount
+        //         })
+        //     }).then(response => response.json())
+        //     .then(refund_data => {
+        //         if (refund_data.success) {
+        //             console.log('Payment refunded successfully');
+        //             document.getElementById('paymentResponse').innerHTML = '<div class="alert alert-success">Payment refunded successfully.</div>';
+        //         } else {
+        //             console.error('Failed to refund payment:', refund_data.error);
+        //             document.getElementById('paymentResponse').innerHTML = '<div class="alert alert-danger">Failed to refund payment: ' + refund_data.error + '</div>';
+        //         }
+        //         document.getElementById('paymentResponse').classList.remove('hidden');
+        //     }).catch(error => {
+        //         console.error('Error during refund process:', error);
+        //         document.getElementById('paymentResponse').innerHTML = '<div class="alert alert-danger">Error during refund process: ' + error + '</div>';
+        //         document.getElementById('paymentResponse').classList.remove('hidden');
+        //     });
+        // };
+
+        paypal.Buttons({
+            style: {
+                color:  'blue',
+                shape:  'pill',
+                label:  'pay',
+                height: 40
+            },
+    
+            createOrder: (data, actions) => {
+                const extra_bed_quantity = document.getElementById('extra_bed').value;
+                const extra_bed_cost = 60.00; // Cost per extra bed
+                const total_amount = (extra_bed_quantity * extra_bed_cost).toFixed(2);
+
+                if (total_amount <= 0) {
+                    document.getElementById('paymentResponse').innerHTML = '<div class="alert alert-danger">Amount must be greater than zero.</div>';
+                    document.getElementById('paymentResponse').classList.remove('hidden');
+                    return;
+                }
+
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: total_amount // Total amount based on the quantity of extra beds
+                        }
+                    }]
+                });
+            },
+    
+            onApprove: (data, actions)=> {
+                return actions.order.capture().then((details) => {
+                    const transaction =  details.purchase_units[0].payments.captures[0];
+                    const payer = details.payer;
+                    const orderData = details;
+
+                    const payment_details = {
+                        user_id: <?php echo $_SESSION['user_id']; ?>,
+                        booking_id: document.getElementById('booking_id').value,
+                        transaction_id: transaction.id,
+                        order_id: orderData.id,
+                        payment_method: 'PayPal',
+                        amount: transaction.amount.value,
+                        currency: transaction.amount.currency_code,
+                        status: transaction.status,
+                        payer_email: payer.email_address,
+                        payer_id: payer.payer_id,
+                        merchant_id: orderData.purchase_units[0].payee.merchant_id,
+                        merchant_email: orderData.purchase_units[0].payee.email_address,
+                        created_at: transaction.create_time,
+                        updated_at: transaction.update_time
+                    };
+
+                    // Send payment details to the server
+                    fetch('../../backend/save_payment.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payment_details)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            // After payment update the booking
+                            fetch('../../backend/update_booking.php',{
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    booking_id: document.getElementById('booking_id').value,
+                                    extra_bed: document.getElementById('extra_bed').value,
+                                    room_id: document.getElementById('room_id').value,
+                                    check_in_date: document.getElementById('check_in_date').value,
+                                    check_out_date: document.getElementById('check_out_date').value
+                                })
+                            })
+                            .then(response => response.json())
+                            .then(updateData => {
+                                if (updateData.success) {
+                                    window.location.href = 'bookings.php?success=Booking updated successfully';
+                                } else {
+                                    // Handle booking update failure
+                                    window.location.href = 'bookings.php?error=Booking update failed';
+                                }
+                            }).catch(error => { 
+                                console.error('Error during booking update:', error);
+
+                                // handle_refund(transaction.id, transaction.amount.value);
+
+                                window.location.href = 'bookings.php?error=Booking update failed';
+                            });
+                        } else {
+                            console.error('Failed to save payment details:',data.message);
+                            window.location.href = 'bookings.php?error=' + encodeURIComponent(data.message);
+                        }
+
+                        // Close the modal and remove the backdrop
+                        // closeModalAndRemoveBackdrop(updateBookingModal);
+
+                    }).catch(error => {
+                        console.error('Error:', error);
+                        window.location.href = 'bookings.php?error=An error occurred during the payment process';
+
+                        // Close the modal and remove the backdrop
+                        // closeModalAndRemoveBackdrop(updateBookingModal);
+                    });
+                });
+            },
+
+            onError: (error) => {
+                console.error('Error during PayPal payment process:', error);
+                window.location.href = 'bookings.php?error=An error occurred during the payment process. Please try again.';
+
+                // Close the modal
+                // closeModalAndRemoveBackdrop(updateBookingModal);
+            }
+        }).render('#paypal-button-container');
     });
 
-    document.addEventListener('DOMContentLoaded', function(){
-        var CancelBookingModal = document.getElementById('CancelBookingModal');
-        CancelBookingModal.addEventListener('show.bs.modal', function(event){
-            var button = event.relatedTarget;
-            var booking_id = button.getAttribute('data-booking-id');
 
-            var modal = CancelBookingModal;
+    document.addEventListener('DOMContentLoaded', () => {
+        const cancelBookingModal = document.getElementById('CancelBookingModal');
+        cancelBookingModal.addEventListener('show.bs.modal', (event) => {
+            const button = event.relatedTarget;
+            const booking_id = button.getAttribute('data-booking-id');
+
+            const modal = cancelBookingModal;
+
             modal.querySelector('#booking_id').value = booking_id;
-            modal.querySelector('#debug_booking_id').textContent = 'Booking ID: ' + booking_id; // Display the booking_id
+            modal.querySelector('#debug_booking_id').textContent = 'Booking ID: ' + bookingId; // Display the booking_id
         });
     });
+
 </script>
 <?php
     require_once('footer.php');
