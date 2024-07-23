@@ -1,5 +1,5 @@
 <?php require_once('header.php'); ?>
-
+<main>
     <div class="container-img" style="height: 20vh;">
         <img src="../image/hotel3.webp" alt="about_us">
         <div class="center" style="top: 50%;">
@@ -25,5 +25,5 @@
             <li>Address: 123 Jalan Bako, 93050 Kuching, Sarawak.</li>
         </ul> 
     </div>
-
+</main>
 <?php include('footer.php'); ?>

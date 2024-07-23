@@ -6,7 +6,6 @@
     
 ?>
 <main>
-
     <!-- Add room Modal -->
     <div class="modal fade" id="add_room" tab-index="-1" aria-labelledby="modal-title" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable">

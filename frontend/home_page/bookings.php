@@ -18,127 +18,125 @@
         if ($stmt->num_rows > 0) {
         
 ?>
-<?php 
-    if(isset($_GET['error'])){
-        echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
-    }elseif(isset($_GET['success'])){
-        echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
-    } 
-?>
-<div id="paymentResponse" class="hidden"></div>
 
-<!-- Edit Room Modal -->
-<div class="modal fade" id="update_booking_modal" tabindex="-1" aria-labelledby="update_booking_modal_label" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="update_booking_modal_label">Add-On</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
-            </div>
-            <div class="modal-body">
-                <form id="update_booking_form" action="../../backend/update_booking.php" method="post">
-                    <input type="hidden" name="booking_id" id="booking_id">
+<main>
+    <?php 
+        if(isset($_GET['error'])){
+            echo '<div class="alert alert-danger">'.$_GET['error'].'</div>';
+        }elseif(isset($_GET['success'])){
+            echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
+        } 
+    ?>
+    <div id="paymentResponse" class="hidden"></div>
 
-                    <!-- if not use these information , delete this information -->
-                    <input type="hidden" name="room_id" id="room_id">
-                    <input type="hidden" name="check_in_date" id="check_in_date">
-                    <input type="hidden" name="check_out_date" id="check_out_date">
-                    <label for="extra_bed" class="form-label fw-bold">Extra bed:</label>
-                    <input type="number" class="form-control" name="extra_bed" id="extra_bed" min="1" required>
-                    <!-- <button type="submit" class="btn btn-accent">Update</button> -->
-                </form>
-            </div>
-            <div class="modal-footer">
-                <!-- PayPal Button Container -->
-                <div id="paypal-button-container" style="width: 100%;"></div>
-            </div>
-        </div>
-    </div>
-</div>
+    <!-- Edit Room Modal -->
+    <div class="modal fade" id="update_booking_modal" tabindex="-1" aria-labelledby="update_booking_modal_label" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="update_booking_modal_label">Add-On</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="update_booking_form" action="../../backend/update_booking.php" method="post">
+                        <input type="hidden" name="booking_id" id="booking_id">
 
-<!-- Cancel Booking Modal -->
-<div class="tab-content">
-    <div class="container mt-4">
-        <div class="modal fade" id="CancelBookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="CancelBookingLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        Cancel Booking Confirmation
-                    </div>
-
-                    <div class="modal-body">
-                        <form id="CancelBookingForm" action="../../backend/delete_booking.php" method="post">
-                            <input type="hidden" name="booking_id" id="booking_id">
-                            <p id="debug_booking_id"></p> <!-- Paragraph to display the booking_id -->
-                            Are you Sure you want cancel this booking?
-                        </form>
-                    </div>
-
-                    <div class="modal-footer">
-                            <button type="submit" form="CancelBookingForm" class="btn btn-accent text-white">Yes</button>
-                        <button type="button" class="btn btn-accent text-white" data-bs-dismiss="modal">No</button>
-                    </div>
+                        <!-- if not use these information , delete this information -->
+                        <input type="hidden" name="room_id" id="room_id">
+                        <input type="hidden" name="check_in_date" id="check_in_date">
+                        <input type="hidden" name="check_out_date" id="check_out_date">
+                        <label for="extra_bed" class="form-label fw-bold">Extra bed:</label>
+                        <input type="number" class="form-control" name="extra_bed" id="extra_bed" min="1" required>
+                        <!-- <button type="submit" class="btn btn-accent">Update</button> -->
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <!-- PayPal Button Container -->
+                    <div id="paypal-button-container" style="width: 100%;"></div>
                 </div>
             </div>
         </div>
-
-
-        <table class="table shadow">
-            <thead>
-                <tr>
-                    <th>Room Number</th>
-                    <th>Categories</th>
-                    <th>Extra Bed</th>
-                    <th>Check-In Date</th>
-                    <th>Check-Out Date</th>
-                    <th>Amount Paid</th>
-                    <th>Modification</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php
-                    while($stmt->fetch()){
-                        $checkOutDate = new DateTime($check_out_date);
-                        $formattedCheckOutDate = $checkOutDate->format('d M Y');
-                
-                        $checkInDate = new DateTime($check_in_date);
-                        $formattedCheckInDate = $checkInDate->format('d M Y');
-                
-                        echo "<tr>";
-                        echo "<td class='fw-bold'>".htmlspecialchars($room_number)."</td>";
-                        echo "<td>".htmlspecialchars($categories)."</td>";
-                        echo "<td>".htmlspecialchars($extra_bed)."</td>";
-                        echo "<td>".htmlspecialchars($formattedCheckInDate)."</td>";
-                        echo "<td>".htmlspecialchars($formattedCheckOutDate)."</td>";
-                        echo "<td class='text-center'>RM ".number_format(htmlspecialchars($amount_paid),2)."</td>";
-                        echo "<td><button class='btn btn-accent text-white fw-bold' data-bs-toggle='modal' data-bs-target='#update_booking_modal' 
-                        data-booking-id='$booking_id'
-                        data-room-id='$room_id'
-                        data-check-in-date='$check_in_date'
-                        data-check-out-date='$check_out_date'
-                        data-extra-bed=$extra_bed><i class='bi bi-pencil-square'></i> Update</button>";
-                        echo "<button type='button' class='btn btn-accent text-white ms-2 fw-bold' data-bs-toggle='modal' data-bs-target='#CancelBookingModal' data-booking-id='".$booking_id."'><i class='bi bi-x-circle'></i> Cancel Booking</button>
-                        </td>";
-                        echo "</tr>";
-                    }
-                ?>
-            </tbody>
-        </table>
     </div>
-</div>
-<?php
+
+    <!-- Cancel Booking Modal -->
+    <div class="tab-content">
+        <div class="container mt-4">
+            <div class="modal fade" id="CancelBookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="CancelBookingLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            Cancel Booking Confirmation
+                        </div>
+
+                        <div class="modal-body">
+                            <form id="CancelBookingForm" action="../../backend/delete_booking.php" method="post">
+                                <input type="hidden" name="booking_id" id="booking_id">
+                                <p id="debug_booking_id"></p> <!-- Paragraph to display the booking_id -->
+                                Are you Sure you want cancel this booking?
+                            </form>
+                        </div>
+
+                        <div class="modal-footer">
+                                <button type="submit" form="CancelBookingForm" class="btn btn-accent text-white">Yes</button>
+                            <button type="button" class="btn btn-accent text-white" data-bs-dismiss="modal">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <table class="table shadow">
+                <thead>
+                    <tr>
+                        <th>Room Number</th>
+                        <th>Categories</th>
+                        <th>Extra Bed</th>
+                        <th>Check-In Date</th>
+                        <th>Check-Out Date</th>
+                        <th>Amount Paid</th>
+                        <th>Modification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                        while($stmt->fetch()){
+                            $checkOutDate = new DateTime($check_out_date);
+                            $formattedCheckOutDate = $checkOutDate->format('d M Y');
+                    
+                            $checkInDate = new DateTime($check_in_date);
+                            $formattedCheckInDate = $checkInDate->format('d M Y');
+                    
+                            echo "<tr>";
+                            echo "<td class='fw-bold'>".htmlspecialchars($room_number)."</td>";
+                            echo "<td>".htmlspecialchars($categories)."</td>";
+                            echo "<td>".htmlspecialchars($extra_bed)."</td>";
+                            echo "<td>".htmlspecialchars($formattedCheckInDate)."</td>";
+                            echo "<td>".htmlspecialchars($formattedCheckOutDate)."</td>";
+                            echo "<td class='text-center'>RM ".number_format(htmlspecialchars($amount_paid),2)."</td>";
+                            echo "<td><button class='btn btn-accent text-white fw-bold' data-bs-toggle='modal' data-bs-target='#update_booking_modal' 
+                            data-booking-id='$booking_id'
+                            data-room-id='$room_id'
+                            data-check-in-date='$check_in_date'
+                            data-check-out-date='$check_out_date'
+                            data-extra-bed=$extra_bed><i class='bi bi-pencil-square'></i> Update</button>";
+                            echo "<button type='button' class='btn btn-accent text-white ms-2 fw-bold' data-bs-toggle='modal' data-bs-target='#CancelBookingModal' data-booking-id='".$booking_id."'><i class='bi bi-x-circle'></i> Cancel Booking</button>
+                            </td>";
+                            echo "</tr>";
+                        }
+                    ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <?php
+        } else {
+            echo "<div class='container mt-4'><div class='h4 mt-2 text-center'>No bookings available.</div></div>";
+        }
     } else {
-        echo "<div class='container mt-4'><div class='h4 mt-2 text-center'>No bookings available.</div></div>";
+        echo "Error preparing statement.";
     }
-} else {
-    echo "Error preparing statement.";
-}
-?>
-
-
-<script src="../../js/bootstrap.min.js"></script>
-<script src="../../js/bootstrap.bundle.min.js"></script>
-
+    ?>
+</main>
 <script src="https://www.paypal.com/sdk/js?client-id=<?php echo PAYPAL_SANDBOX?PAYPAL_SANDBOX_CLIENT_ID:PAYPAL_PROD_CLIENT_ID; ?>&currency=MYR"></script>
 
 <script>

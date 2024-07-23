@@ -69,7 +69,7 @@
         }else{
             mysqli_stmt_bind_param($stmt, "sss", $username, $email, $password);
             mysqli_stmt_execute($stmt);
-            header("Location: ../frontend/index.php?error=Successfully Registered");
+            header("Location: ../frontend/index.php?success=Successfully Registered");
             exit();
         }
 

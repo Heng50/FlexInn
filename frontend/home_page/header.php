@@ -26,7 +26,7 @@ if (!isset($_SESSION['user_id']) || !isset($_SESSION['username'])) {
     <link rel="stylesheet" href="../../css/main.min.css">
     <link rel="icon" href="../image/Logo-head.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css">
-    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <style>
           footer{
                position: relative;

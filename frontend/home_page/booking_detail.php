@@ -38,53 +38,53 @@
 
 
 ?>
+<main>
+    <div class="container mt-4">
+        <div class="card rounded-4 shadow-lg border border-3 border-secondary bg-primary">
+            <div class="card-header bg-secondary text-white h6 text-center m-3 rounded-3">
+                Booking Confirmation
+            </div>                
 
-<div class="container mt-4">
-    <div class="card rounded-4 shadow-lg border border-3 border-secondary bg-primary">
-        <div class="card-header bg-secondary text-white h6 text-center m-3 rounded-3">
-            Booking Confirmation
-        </div>                
+            <div class="card-body ms-5" style="font-size: 20px">
+                <div class="row mb-2">
+                    <div class="col-3"><b>Username</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $_SESSION['username']; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Check-In Date</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $formattedCheckInDate; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Check-Out Date</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $formattedCheckOutDate; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Categories</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $_SESSION['categories']; ?></div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-3"><b>Room Number</b></div>
+                    <div class="col-1"><b>:</b></div>
+                    <div class="col-8"><?php echo $room['room_number']; ?></div>
+                </div>
 
-        <div class="card-body ms-5" style="font-size: 20px">
-            <div class="row mb-2">
-                <div class="col-3"><b>Username</b></div>
-                <div class="col-1"><b>:</b></div>
-                <div class="col-8"><?php echo $_SESSION['username']; ?></div>
-            </div>
-            <div class="row mb-2">
-                <div class="col-3"><b>Check-In Date</b></div>
-                <div class="col-1"><b>:</b></div>
-                <div class="col-8"><?php echo $formattedCheckInDate; ?></div>
-            </div>
-            <div class="row mb-2">
-                <div class="col-3"><b>Check-Out Date</b></div>
-                <div class="col-1"><b>:</b></div>
-                <div class="col-8"><?php echo $formattedCheckOutDate; ?></div>
-            </div>
-            <div class="row mb-2">
-                <div class="col-3"><b>Categories</b></div>
-                <div class="col-1"><b>:</b></div>
-                <div class="col-8"><?php echo $_SESSION['categories']; ?></div>
-            </div>
-            <div class="row mb-2">
-                <div class="col-3"><b>Room Number</b></div>
-                <div class="col-1"><b>:</b></div>
-                <div class="col-8"><?php echo $room['room_number']; ?></div>
-            </div>
-
-            <div class="row mb-2">
-                <div class="col-3 "><b>Amount Paid</b></div>
-                <div class="col-1">:</div>
-                <div class="col-8"><?php echo "RM " . htmlspecialchars($amount_paid) ?></div>
+                <div class="row mb-2">
+                    <div class="col-3 "><b>Amount Paid</b></div>
+                    <div class="col-1">:</div>
+                    <div class="col-8"><?php echo "RM " . htmlspecialchars($amount_paid) ?></div>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="d-grid col-6 mx-auto">
-        <form action="../../backend/booking.php" method="post" class="text-center">
-            <button type="submit" class="btn btn-accent text-white mt-3 btn-lg h6">Proceed to Payment</button>
-        </form>
-    </div>
+        <div class="d-grid col-6 mx-auto">
+            <form action="../../backend/booking.php" method="post" class="text-center">
+                <button type="submit" class="btn btn-accent text-white mt-3 btn-lg h6">Proceed to Payment</button>
+            </form>
+        </div>
 
-</div>
-
+    </div>
+</main>
 <?php require_once 'footer.php'; ?>

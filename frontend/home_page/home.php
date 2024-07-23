@@ -10,7 +10,7 @@
             }elseif(isset($_GET['success'])){
                 echo '<div class="alert alert-success">'.$_GET['success'].'</div>';
             } 
-        ?>        
+        ?>
     </div>
 
     <div class="container-img" style="height: 40vh;">
@@ -55,35 +55,35 @@
             </form>                 
         </div>
     </div>
-    
-<section id="our_system" class="mt-5 border-top">
-    <div class="container-lg" style="margin-top: 20px">
-    <h2 class="text-decoration-underline text-center">Our System</h2>
-    <div class="card-group d-flex p-3 bg-accent rounded-4">
-        <div class="card bg-secondary text-white rounded-4 me-3">
-            <div class="card-body text-center">
-                <i class="bi bi-shield-check h3"></i>
-                <h5 class="card-title mt-2">Secure</h5>
-                <p class="card-text">Your data is protected with top-tier security measures.</p>
+        
+    <section id="our_system" class="mt-5 border-top">
+        <div class="container-lg" style="margin-top: 20px">
+            <h2 class="text-decoration-underline text-center">Our System</h2>
+            <div class="card-group d-flex p-3 bg-accent rounded-4">
+                <div class="card bg-secondary text-white rounded-4 me-3">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check h3"></i>
+                        <h5 class="card-title mt-2">Secure</h5>
+                        <p class="card-text">Your data is protected with top-tier security measures.</p>
+                    </div>
+                </div>
+                <div class="card bg-secondary text-white rounded-4 me-3">
+                    <div class="card-body text-center">
+                        <i class="bi bi-check-circle h3"></i>
+                        <h5 class="card-title mt-2">Convinient</h5>
+                        <p class="card-text">Effortless booking process for a hassle-free experience.</p>
+                    </div>
+                </div>
+                <div class="card bg-secondary text-white rounded-4">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-check h3"></i>
+                        <h5 class="card-title mt-2">User-Friendly</h5>
+                        <p class="card-text">Intuitive and easy to navigate.</p>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="card bg-secondary text-white rounded-4 me-3">
-            <div class="card-body text-center">
-                <i class="bi bi-check-circle h3"></i>
-                <h5 class="card-title mt-2">Convinient</h5>
-                <p class="card-text">Effortless booking process for a hassle-free experience.</p>
-            </div>
-        </div>
-        <div class="card bg-secondary text-white rounded-4">
-            <div class="card-body text-center">
-                <i class="bi bi-person-check h3"></i>
-                <h5 class="card-title mt-2">User-Friendly</h5>
-                <p class="card-text">Intuitive and easy to navigate.</p>
-            </div>
-        </div>
-    </div>
-    </div>
-</section>
+    </section>
 </main>
 <script>
     // Get today's date in YYYY-MM-DD format

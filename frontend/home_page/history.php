@@ -17,10 +17,10 @@
     $stmt->execute();
     $result = $stmt->get_result();
 ?>
-
+<main>
     <div class="container">
         <?php
-        if($result){
+        if($result->num_rows > 0){
         ?>
         <h2 class="text-center">History</h2>
         
@@ -69,9 +69,9 @@
         </table>
             <?php 
         }else{
-            echo "<h2>No bookings found</h2>";
+            echo "<h4 class='text-center mt-4'>No bookings found.</h4>";
         }
         ?>
     </div>
-
+</main>
 <?php include 'footer.php'; ?>
