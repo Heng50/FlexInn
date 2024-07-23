@@ -85,4 +85,12 @@
     </div>
 </section>
 </main>
+<script>
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
+
+    // Set the min attribute for the date inputs
+    document.getElementById('check_in_date').setAttribute('min', today);
+    document.getElementById('check_out_date').setAttribute('min', today);
+</script>
 <?php include 'footer.php'; ?>

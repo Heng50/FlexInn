@@ -16,7 +16,7 @@
             $categories = validate($_SESSION['categories']);
             $room_id = validate($_SESSION['room_id']);
             $user_id = validate($_SESSION['user_id']);
-            $booking_status = 'Pending';
+            $booking_status = 'Cancelled';
             
             $price_query = "SELECT price_per_night FROM rooms WHERE room_id=?";
             $price_stmt = $conn->prepare($price_query);

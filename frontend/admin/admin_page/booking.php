@@ -147,13 +147,26 @@
         
         <!-- Report page -->
         <div id="report" class="container-lg" style="display:none;">
-            <div class="d-flex justify-content-end">
-                <select class="form-select fw-bold text-center" style="width:200px;" onchange="show_report_detail(this.value)">
-                    <option value="" class="fw-bold" default>Select the date</option>
-                    <option value="day" class="fw-bold">Today</option>
-                    <option value="month" class="fw-bold">Month</option>
-                    <option value="year" class="fw-bold">Year</option>
-                </select>
+            <div class="row align-items-center">
+                <div class="col-md-3 d-flex align-items-center">
+                    <label for="start_date" class="fw-bold me-2">Start date:</label>
+                    <input type="date" id="start_date" name="start_date" class="p-2 rounded-4 fw-bold me-3">
+                </div>
+                <div class="col-md-3 d-flex align-items-center">
+                    <label for="end_date" class="fw-bold me-2">End date:</label>
+                    <input type="date" id="end_date" name="end_date" class="p-2 rounded-4 fw-bold">
+                </div>
+                <div class="col-md-3 d-flex align-items-center">
+                    <button class="btn btn-accent text-white fw-bold" onclick="filterByDateRange()"><i class="bi bi-filter"></i> Filter</button>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select fw-bold text-center" style="width:100%;" onchange="filterByPresetDate(this.value)">
+                        <option value="" class="fw-bold" default>Select the date</option>
+                        <option value="day" class="fw-bold">Today</option>
+                        <option value="month" class="fw-bold">Month</option>
+                        <option value="year" class="fw-bold">Year</option>
+                    </select>
+                </div>
             </div>
             <div id="report_show" class="mt-4">
                 
@@ -181,19 +194,67 @@
         document.getElementById("report").style.display = "block";
     }
 
-    function show_report_detail(str){
-        if(str == undefined){
-            document.getElementById("report_show").innerHTML = "";
-        }else{
-            var xmlhttp = new XMLHttpRequest();
-            xmlhttp.onreadystatechange = function(){
-                if(this.readyState == 4 && this.status == 200){
-                    document.getElementById("report_show").innerHTML = this.responseText;
-                }
-            };
-            xmlhttp.open("GET", "../../../backend/admin/booking_report.php?filter="+str, true);
-            xmlhttp.send();
+    // function show_report_detail(str){
+    //     if(str == undefined){
+    //         document.getElementById("report_show").innerHTML = "";
+    //     }else{
+    //         var xmlhttp = new XMLHttpRequest();
+    //         xmlhttp.onreadystatechange = function(){
+    //             if(this.readyState == 4 && this.status == 200){
+    //                 document.getElementById("report_show").innerHTML = this.responseText;
+    //             }
+    //         };
+    //         xmlhttp.open("GET", "../../../backend/admin/booking_report.php?filter="+str, true);
+    //         xmlhttp.send();
+    //     }
+    // }
+    function filterByDateRange() {
+        const startDate = document.getElementById('start_date').value;
+        const endDate = document.getElementById('end_date').value;
+
+        if (!startDate || !endDate) {
+            showErrorMessage('Please select both start and end dates.');
+            return;
         }
+
+        const formData = new FormData();
+        formData.append('start_date', startDate);
+        formData.append('end_date', endDate);
+
+        fetch('../../../backend/admin/booking_report.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('report_show').innerHTML = data;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showErrorMessage('An error occurred while fetching the report.');
+        });
+    }
+
+    function filterByPresetDate(filter) {
+        fetch(`../../../backend/admin/booking_report.php?filter=${filter}`, {
+            method: 'GET'
+        })
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('report_show').innerHTML = data;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showErrorMessage('An error occurred while fetching the report.');
+        });
+    }
+
+    function showErrorMessage(message) {
+        const errorAlert = `<div class="alert alert-danger alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>`;
+        document.getElementById('report_show').innerHTML = errorAlert;
     }
 </script>
 </main>

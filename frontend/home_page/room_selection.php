@@ -110,26 +110,12 @@
             ?>
     </form>
 </div>
-<!-- <script>
+<script>
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
 
-    document.getElementById('search_form').addEventListener('submit', function(event) {
-        event.preventDefault(); // Prevent form submission
-        
-        // Get form data
-        var formData = new FormData(this);
-        
-        // Send AJAX request to check availability
-        fetch('../../backend/check_availability.php', {
-            method: 'POST',
-            body: formData
-        })
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById('availableRooms').innerHTML = data; // Display available rooms
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    });
-</script> -->
+    // Set the min attribute for the date inputs
+    document.getElementById('check_in_date').setAttribute('min', today);
+    document.getElementById('check_out_date').setAttribute('min', today);
+</script>
 <?php require_once 'footer.php'; ?>

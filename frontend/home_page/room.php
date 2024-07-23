@@ -16,9 +16,9 @@
                 echo '<div class="col-sm-8">';
                 echo '<div class="card-body">';
                 echo '<h3 class="card-title">'.htmlspecialchars($row['room_number']).'</h3>';
-                echo '<p class="card-text">Categories: '.htmlspecialchars($row['categories']).'</p>';
-                echo '<p class="card-text">Room Detail: <br>'.htmlspecialchars($row['room_detail']).'</p>';
-                echo '<p class="card-text">Price Per Night: $'.htmlspecialchars($row['price_per_night']).'</p>';
+                echo '<p class="card-text"><b>Categories:</b> '.htmlspecialchars($row['categories']).'</p>';
+                echo '<p class="card-text"><b>Room Detail:</b> <br>'.htmlspecialchars($row['room_detail']).'</p>';
+                echo '<p class="card-text"><b>Price Per Night: </b> RM '.htmlspecialchars($row['price_per_night']).'</p>';
                 echo '</div>';
                 echo '</div>';
                 echo '</div>';
